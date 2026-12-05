@@ -26,7 +26,9 @@ object SupabaseClient {
                 koneksi.connectTimeout = 10000
                 koneksi.readTimeout = 10000
                 koneksi.setRequestProperty("apikey", SupabaseConfig.KUNCI_ANON)
-                koneksi.setRequestProperty("Authorization", "Bearer " + SupabaseConfig.KUNCI_ANON)
+                if (SupabaseConfig.KUNCI_ANON.startsWith("eyJ")) {
+                    koneksi.setRequestProperty("Authorization", "Bearer " + SupabaseConfig.KUNCI_ANON)
+                }
                 koneksi.setRequestProperty("Accept", "application/json")
 
                 val kode = koneksi.responseCode
