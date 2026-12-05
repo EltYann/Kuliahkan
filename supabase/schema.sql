@@ -277,6 +277,16 @@ drop policy if exists audit_select on public.audit_logs;
 create policy audit_select on public.audit_logs for select to authenticated
     using (public.is_super_admin());
 
+grant usage on schema public to anon, authenticated;
+grant execute on function public.is_admin(), public.is_super_admin() to anon, authenticated;
+grant select on public.schedules, public.assignments, public.materials, public.exams,
+    public.groups, public.group_members, public.announcements, public.app_settings to anon;
+grant select, insert, update, delete on public.schedules, public.assignments, public.materials,
+    public.exams, public.groups, public.group_members, public.announcements,
+    public.app_settings, public.admin_roles to authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select on public.audit_logs to authenticated;
+
 revoke all on public.audit_logs from anon;
 revoke all on public.admin_roles from anon;
 revoke all on public.profiles from anon;
