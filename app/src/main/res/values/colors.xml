@@ -2,5 +2,6 @@
 <resources>
     <color name="primary">#FF6750A4</color>
     <color name="on_primary">#FFFFFFFF</color>
+    <color name="terlambat">#FFB3261E</color>
     <color name="ic_launcher_background">#3DDC84</color>
 </resources>

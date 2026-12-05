@@ -28,6 +28,20 @@
     <string name="format_ruang">Ruang: %1$s</string>
     <string name="jadwal_kosong">Tidak ada jadwal kuliah.</string>
 
+    <string name="status_belum">Belum</string>
+    <string name="status_sedang">Sedang</string>
+    <string name="status_selesai">Selesai</string>
+    <string name="tugas_kumpulkan">Kumpulkan</string>
+    <string name="tugas_file">File pendukung</string>
+    <string name="tugas_kosong">Tidak ada tugas.</string>
+    <string name="gagal_buka_link">Tidak ada aplikasi untuk membuka link ini.</string>
+    <string name="format_diberikan">Diberikan: %1$s</string>
+    <string name="format_deadline">Deadline: %1$s (%2$s)</string>
+    <string name="format_sisa_hari">%1$d hari lagi</string>
+    <string name="format_terlambat">terlambat %1$d hari</string>
+    <string name="sisa_hari_ini">hari ini</string>
+    <string name="sisa_besok">besok</string>
+
     <string-array name="hari_nama">
         <item>Minggu</item>
         <item>Senin</item>
