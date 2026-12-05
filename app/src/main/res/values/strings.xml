@@ -107,4 +107,20 @@
     <string name="format_peringatan_bobot">Total bobot %1$s%%, seharusnya 100%%. Hasil dihitung secara proporsional.</string>
     <string name="kalk_bobot_nol">Isi bobot minimal satu komponen.</string>
     <string name="kalk_catatan">Skala nilai huruf bisa berbeda tiap kampus. Skala di sini: A mulai 85, B mulai 70, C mulai 55, D mulai 40.</string>
+
+    <string name="judul_koneksi">Tes Koneksi Server</string>
+    <string name="desk_koneksi">Cek apakah aplikasi bisa membaca data dari Supabase.</string>
+    <string name="koneksi_petunjuk">Tes ini membaca data publik dari server dan memastikan data yang tidak boleh dilihat publik memang ditolak.</string>
+    <string name="koneksi_tombol">Mulai tes</string>
+    <string name="koneksi_belum_isi">Alamat server dan kunci anon belum diisi di SupabaseConfig.</string>
+    <string name="koneksi_menguji">menguji...</string>
+    <string name="koneksi_jadwal">Jadwal (boleh dibaca publik)</string>
+    <string name="koneksi_pengumuman">Pengumuman (hanya yang terbit)</string>
+    <string name="koneksi_audit">Log audit (harus ditolak untuk publik)</string>
+    <string name="koneksi_ok_jumlah">OK, %1$d data diterima</string>
+    <string name="koneksi_bocor">BAHAYA: draf pengumuman ikut terbaca publik</string>
+    <string name="koneksi_ditolak">OK, ditolak server (%1$s)</string>
+    <string name="koneksi_audit_bocor">BAHAYA: log audit terbaca publik</string>
+    <string name="koneksi_gagal">GAGAL: %1$s</string>
+    <string name="format_baris_tes">%1$s: %2$s</string>
 </resources>

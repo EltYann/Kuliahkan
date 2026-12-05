@@ -15,6 +15,7 @@ class LainnyaFragment : Fragment(R.layout.fragment_lainnya) {
         view.findViewById<View>(R.id.menu_kelompok).setOnClickListener { buka(KelompokFragment()) }
         view.findViewById<View>(R.id.menu_nilai).setOnClickListener { buka(KalkulatorFragment()) }
         view.findViewById<View>(R.id.menu_pengumuman).setOnClickListener { buka(PengumumanFragment()) }
+        view.findViewById<View>(R.id.menu_koneksi).setOnClickListener { buka(KoneksiFragment()) }
     }
 
     override fun onStart() {
