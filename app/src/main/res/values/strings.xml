@@ -51,4 +51,60 @@
         <item>Jumat</item>
         <item>Sabtu</item>
     </string-array>
+
+    <string name="judul_ujian">UTS dan UAS</string>
+    <string name="judul_kelompok">Kelompok</string>
+    <string name="judul_nilai">Kalkulator Nilai</string>
+    <string name="judul_pengumuman">Pengumuman</string>
+    <string name="desk_ujian">Jadwal UTS dan UAS beserta hitung mundurnya.</string>
+    <string name="desk_kelompok">Daftar kelompok, ketua, dan anggota.</string>
+    <string name="desk_nilai">Hitung perkiraan nilai akhir dari bobot penilaian.</string>
+    <string name="desk_pengumuman">Informasi terbaru untuk kelas.</string>
+
+    <string name="materi_kosong">Belum ada materi.</string>
+    <string name="ujian_kosong">Belum ada jadwal ujian.</string>
+    <string name="kelompok_kosong">Belum ada kelompok.</string>
+    <string name="pengumuman_kosong">Belum ada pengumuman.</string>
+    <string name="tautan_pdf">PDF</string>
+    <string name="tautan_dokumen">Dokumen</string>
+    <string name="tautan_video">Video</string>
+    <string name="format_pertemuan">Pertemuan %1$d: %2$s</string>
+    <string name="format_ujian_judul">%1$s %2$s</string>
+    <string name="format_ujian_sub">%1$s, %2$s, %3$s - %4$s</string>
+    <string name="format_ketua">Ketua: %1$s</string>
+    <string name="format_anggota">Anggota: %1$s</string>
+    <string name="format_tugas_kelompok">Tugas: %1$s</string>
+    <string name="format_pengumuman_sub">%1$s - %2$s</string>
+
+    <string name="sapaan_pagi">Selamat pagi</string>
+    <string name="sapaan_siang">Selamat siang</string>
+    <string name="sapaan_sore">Selamat sore</string>
+    <string name="sapaan_malam">Selamat malam</string>
+    <string name="format_sapaan">%1$s, Mahasiswa!</string>
+    <string name="format_tanggal_lengkap">%1$s, %2$s</string>
+    <string name="beranda_jadwal">Jadwal hari ini</string>
+    <string name="beranda_tugas">Tugas terdekat</string>
+    <string name="beranda_ujian">UTS dan UAS terdekat</string>
+    <string name="beranda_pengumuman">Pengumuman terbaru</string>
+    <string name="beranda_jadwal_kosong">Tidak ada kuliah hari ini.</string>
+    <string name="beranda_tugas_kosong">Semua tugas sudah selesai.</string>
+    <string name="beranda_ujian_kosong">Belum ada ujian mendatang.</string>
+    <string name="beranda_pengumuman_kosong">Belum ada pengumuman.</string>
+    <string name="format_baris_jadwal">%1$s - %2$s: %3$s (%4$s)</string>
+    <string name="format_baris_tugas">%1$s (%2$s), %3$s</string>
+    <string name="format_baris_ujian">%1$s %2$s, %3$s (%4$s)</string>
+    <string name="format_baris_pengumuman">%1$s (%2$s)</string>
+
+    <string name="kalk_petunjuk">Isi nilai (0 sampai 100) dan bobot tiap komponen. Bobot disimpan di perangkat ini.</string>
+    <string name="kalk_tugas">Tugas</string>
+    <string name="kalk_kuis">Kuis</string>
+    <string name="kalk_uts">UTS</string>
+    <string name="kalk_uas">UAS</string>
+    <string name="kalk_hint_nilai">Nilai</string>
+    <string name="kalk_hint_bobot">Bobot persen</string>
+    <string name="kalk_hasil">Perkiraan nilai akhir</string>
+    <string name="format_huruf">Nilai huruf: %1$s</string>
+    <string name="format_peringatan_bobot">Total bobot %1$s%%, seharusnya 100%%. Hasil dihitung secara proporsional.</string>
+    <string name="kalk_bobot_nol">Isi bobot minimal satu komponen.</string>
+    <string name="kalk_catatan">Skala nilai huruf bisa berbeda tiap kampus. Skala di sini: A mulai 85, B mulai 70, C mulai 55, D mulai 40.</string>
 </resources>

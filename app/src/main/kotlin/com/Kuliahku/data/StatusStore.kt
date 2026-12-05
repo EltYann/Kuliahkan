@@ -15,5 +15,13 @@ class StatusStore(context: Context) {
         prefs.edit().putInt(kunci(idTugas), status).apply()
     }
 
+    fun ambilTeks(kunciTeks: String, bawaan: String): String {
+        return prefs.getString(kunciTeks, bawaan) ?: bawaan
+    }
+
+    fun simpanTeks(kunciTeks: String, nilai: String) {
+        prefs.edit().putString(kunciTeks, nilai).apply()
+    }
+
     private fun kunci(idTugas: Int): String = "status_tugas_" + idTugas
 }

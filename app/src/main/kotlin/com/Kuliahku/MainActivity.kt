@@ -3,8 +3,11 @@ package com.Kuliahku
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.Kuliahku.ui.HalamanFragment
+import androidx.fragment.app.FragmentManager
+import com.Kuliahku.ui.BerandaFragment
 import com.Kuliahku.ui.JadwalFragment
+import com.Kuliahku.ui.LainnyaFragment
+import com.Kuliahku.ui.MateriFragment
 import com.Kuliahku.ui.TugasFragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -29,22 +32,14 @@ class MainActivity : AppCompatActivity() {
         return when (idMenu) {
             R.id.nav_jadwal -> JadwalFragment()
             R.id.nav_tugas -> TugasFragment()
-            R.id.nav_materi -> HalamanFragment.baru(
-                getString(R.string.judul_materi),
-                getString(R.string.isi_materi)
-            )
-            R.id.nav_lainnya -> HalamanFragment.baru(
-                getString(R.string.judul_lainnya),
-                getString(R.string.isi_lainnya)
-            )
-            else -> HalamanFragment.baru(
-                getString(R.string.judul_beranda),
-                getString(R.string.isi_beranda)
-            )
+            R.id.nav_materi -> MateriFragment()
+            R.id.nav_lainnya -> LainnyaFragment()
+            else -> BerandaFragment()
         }
     }
 
     private fun tampilkan(fragment: Fragment) {
+        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         supportFragmentManager.beginTransaction()
             .replace(R.id.container, fragment)
             .commit()
