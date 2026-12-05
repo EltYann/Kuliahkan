@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kuliahku</string>
-    <string name="hello_world">Hello, Material You!</string>
-    <string name="fab_description">Add</string>
-    <string name="fab_clicked">FAB clicked</string>
+
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_jadwal">Jadwal</string>
+    <string name="nav_tugas">Tugas</string>
+    <string name="nav_materi">Materi</string>
+    <string name="nav_lainnya">Lainnya</string>
+
+    <string name="judul_beranda">Beranda</string>
+    <string name="judul_jadwal">Jadwal Kuliah</string>
+    <string name="judul_tugas">Tugas dan Deadline</string>
+    <string name="judul_materi">Materi Kuliah</string>
+    <string name="judul_lainnya">Lainnya</string>
+
+    <string name="isi_beranda">Ringkasan jadwal hari ini, tugas terdekat, dan pengumuman akan tampil di sini.</string>
+    <string name="isi_jadwal">Jadwal kuliah harian dan mingguan akan tampil di sini.</string>
+    <string name="isi_tugas">Daftar tugas, deadline, dan statusnya akan tampil di sini.</string>
+    <string name="isi_materi">Materi per mata kuliah dan pertemuan akan tampil di sini.</string>
+    <string name="isi_lainnya">UTS dan UAS, kelompok, kalkulator nilai, dan pengumuman akan tampil di sini.</string>
 </resources>

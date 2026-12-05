@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_beranda"
+        android:icon="@drawable/ic_nav_beranda"
+        android:title="@string/nav_beranda"/>
+    <item
+        android:id="@+id/nav_jadwal"
+        android:icon="@drawable/ic_nav_jadwal"
+        android:title="@string/nav_jadwal"/>
+    <item
+        android:id="@+id/nav_tugas"
+        android:icon="@drawable/ic_nav_tugas"
+        android:title="@string/nav_tugas"/>
+    <item
+        android:id="@+id/nav_materi"
+        android:icon="@drawable/ic_nav_materi"
+        android:title="@string/nav_materi"/>
+    <item
+        android:id="@+id/nav_lainnya"
+        android:icon="@drawable/ic_nav_lainnya"
+        android:title="@string/nav_lainnya"/>
+</menu>

@@ -1,27 +1,56 @@
 package com.Kuliahku
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.google.android.material.snackbar.Snackbar
+import androidx.fragment.app.Fragment
+import com.Kuliahku.ui.HalamanFragment
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Android 15 and later draw the app under the system bars: this picks status bar icons
-        // that stay readable, and the padding keeps the button clear of the navigation bar.
-        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(bars.left, 0, bars.right, bars.bottom) // the action bar takes the top
-            insets
+
+        val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
+        nav.setOnItemSelectedListener { item ->
+            tampilkan(buatHalaman(item.itemId))
+            true
         }
-        findViewById<FloatingActionButton>(R.id.fab).setOnClickListener { view ->
-            Snackbar.make(view, R.string.fab_clicked, Snackbar.LENGTH_SHORT).show()
+
+        if (savedInstanceState == null) {
+            nav.selectedItemId = R.id.nav_beranda
         }
+    }
+
+    private fun buatHalaman(idMenu: Int): Fragment {
+        return when (idMenu) {
+            R.id.nav_jadwal -> HalamanFragment.baru(
+                getString(R.string.judul_jadwal),
+                getString(R.string.isi_jadwal)
+            )
+            R.id.nav_tugas -> HalamanFragment.baru(
+                getString(R.string.judul_tugas),
+                getString(R.string.isi_tugas)
+            )
+            R.id.nav_materi -> HalamanFragment.baru(
+                getString(R.string.judul_materi),
+                getString(R.string.isi_materi)
+            )
+            R.id.nav_lainnya -> HalamanFragment.baru(
+                getString(R.string.judul_lainnya),
+                getString(R.string.isi_lainnya)
+            )
+            else -> HalamanFragment.baru(
+                getString(R.string.judul_beranda),
+                getString(R.string.isi_beranda)
+            )
+        }
+    }
+
+    private fun tampilkan(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.container, fragment)
+            .commit()
     }
 }
