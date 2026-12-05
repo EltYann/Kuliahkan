@@ -100,12 +100,12 @@ class KalkulatorFragment : Fragment(R.layout.fragment_kalkulator) {
         }
 
         val akhir = jumlah / totalBobot
-        teksHasil.text = String.format(Locale("id", "ID"), "%.2f", akhir)
+        teksHasil.text = String.format(Locale.forLanguageTag("id-ID"), "%.2f", akhir)
         teksHuruf.text = getString(R.string.format_huruf, huruf(akhir))
     }
 
     private fun format(nilai: Double): String {
-        return String.format(Locale("id", "ID"), "%.0f", nilai)
+        return String.format(Locale.forLanguageTag("id-ID"), "%.0f", nilai)
     }
 
     private fun huruf(nilai: Double): String {

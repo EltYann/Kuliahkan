@@ -7,7 +7,7 @@ import java.util.Locale
 
 object Tanggal {
 
-    private val formatTanggal = SimpleDateFormat("d MMM yyyy", Locale("id", "ID"))
+    private val formatTanggal = SimpleDateFormat("d MMM yyyy", Locale.forLanguageTag("id-ID"))
 
     fun awalHari(millis: Long): Long {
         val kalender = Calendar.getInstance()
