@@ -19,4 +19,22 @@
     <string name="isi_tugas">Daftar tugas, deadline, dan statusnya akan tampil di sini.</string>
     <string name="isi_materi">Materi per mata kuliah dan pertemuan akan tampil di sini.</string>
     <string name="isi_lainnya">UTS dan UAS, kelompok, kalkulator nilai, dan pengumuman akan tampil di sini.</string>
+
+    <string name="hari_semua">Semua</string>
+    <string name="label_hari_ini">Hari ini</string>
+    <string name="format_chip_hari_ini">%1$s (hari ini)</string>
+    <string name="format_waktu">%1$s, %2$s - %3$s</string>
+    <string name="format_dosen">Dosen: %1$s</string>
+    <string name="format_ruang">Ruang: %1$s</string>
+    <string name="jadwal_kosong">Tidak ada jadwal kuliah.</string>
+
+    <string-array name="hari_nama">
+        <item>Minggu</item>
+        <item>Senin</item>
+        <item>Selasa</item>
+        <item>Rabu</item>
+        <item>Kamis</item>
+        <item>Jumat</item>
+        <item>Sabtu</item>
+    </string-array>
 </resources>

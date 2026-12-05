@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.Kuliahku.ui.HalamanFragment
+import com.Kuliahku.ui.JadwalFragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
@@ -25,10 +26,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun buatHalaman(idMenu: Int): Fragment {
         return when (idMenu) {
-            R.id.nav_jadwal -> HalamanFragment.baru(
-                getString(R.string.judul_jadwal),
-                getString(R.string.isi_jadwal)
-            )
+            R.id.nav_jadwal -> JadwalFragment()
             R.id.nav_tugas -> HalamanFragment.baru(
                 getString(R.string.judul_tugas),
                 getString(R.string.isi_tugas)
