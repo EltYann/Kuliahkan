@@ -1,7 +1,7 @@
 package com.Kuliahku.data
 
 data class Tugas(
-    val id: Int,
+    val id: String,
     val judul: String,
     val matkul: String,
     val deskripsi: String,

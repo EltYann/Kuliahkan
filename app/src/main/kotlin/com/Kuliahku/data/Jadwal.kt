@@ -1,7 +1,7 @@
 package com.Kuliahku.data
 
 data class Jadwal(
-    val id: Int,
+    val id: String,
     val matkul: String,
     val dosen: String,
     val hari: Int,

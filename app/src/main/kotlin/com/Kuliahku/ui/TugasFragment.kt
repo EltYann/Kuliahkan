@@ -12,7 +12,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.Kuliahku.R
-import com.Kuliahku.data.DummyData
+import com.Kuliahku.data.Repo
 import com.Kuliahku.data.StatusStore
 import com.Kuliahku.data.StatusTugas
 import com.google.android.material.chip.ChipGroup
@@ -57,7 +57,7 @@ class TugasFragment : Fragment(R.layout.fragment_tugas) {
             else -> null
         }
 
-        val hasil = DummyData.tugas
+        val hasil = Repo.tugas
             .filter { statusFilter == null || store.ambil(it.id) == statusFilter }
             .sortedWith(
                 compareBy({ store.ambil(it.id) == StatusTugas.SELESAI }, { it.deadline })

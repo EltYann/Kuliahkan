@@ -31,4 +31,45 @@ object Tanggal {
         kalender.add(Calendar.DAY_OF_YEAR, jumlahHari)
         return kalender.timeInMillis
     }
+
+    fun dariIso(teks: String): Long {
+        val bersih = teks.replace(Regex("\\.\\d+"), "").replace("Z", "+00:00")
+        val pola = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", Locale.US)
+        return try {
+            pola.parse(bersih)?.time ?: 0L
+        } catch (e: Exception) {
+            0L
+        }
+    }
+
+    fun keIso(millis: Long): String {
+        val pola = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", Locale.US)
+        return pola.format(Date(millis))
+    }
+
+    fun dariTanggal(teks: String): Long {
+        val pola = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        return try {
+            pola.parse(teks.take(10))?.time ?: 0L
+        } catch (e: Exception) {
+            0L
+        }
+    }
+
+    fun tanggalIso(millis: Long): String {
+        return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(millis))
+    }
+
+    fun dariLokal(teks: String): Long {
+        val pola = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
+        return try {
+            pola.parse(teks)?.time ?: 0L
+        } catch (e: Exception) {
+            0L
+        }
+    }
+
+    fun keLokal(millis: Long): String {
+        return SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date(millis))
+    }
 }

@@ -6,7 +6,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.Kuliahku.R
-import com.Kuliahku.data.DummyData
+import com.Kuliahku.data.Repo
 import com.Kuliahku.data.StatusStore
 import com.Kuliahku.data.StatusTugas
 import com.Kuliahku.data.Tanggal
@@ -43,14 +43,14 @@ class BerandaFragment : Fragment(R.layout.fragment_beranda) {
         view.findViewById<TextView>(R.id.teks_tanggal).text =
             getString(R.string.format_tanggal_lengkap, namaHari[hariIni - 1], Tanggal.format(sekarang))
 
-        val jadwal = DummyData.jadwal
+        val jadwal = Repo.jadwal
             .filter { it.hari == hariIni }
             .sortedBy { it.mulai }
             .map { getString(R.string.format_baris_jadwal, it.mulai, it.selesai, it.matkul, it.ruangan) }
         tulis(view, R.id.isi_beranda_jadwal, jadwal, R.string.beranda_jadwal_kosong)
 
         val store = StatusStore(konteks)
-        val tugas = DummyData.tugas
+        val tugas = Repo.tugas
             .filter { store.ambil(it.id) != StatusTugas.SELESAI }
             .sortedBy { it.deadline }
             .take(3)
@@ -64,7 +64,7 @@ class BerandaFragment : Fragment(R.layout.fragment_beranda) {
             }
         tulis(view, R.id.isi_beranda_tugas, tugas, R.string.beranda_tugas_kosong)
 
-        val ujian = DummyData.ujian
+        val ujian = Repo.ujian
             .filter { Tanggal.selisihHari(sekarang, it.tanggal) >= 0 }
             .sortedBy { it.tanggal }
             .take(2)
@@ -79,7 +79,7 @@ class BerandaFragment : Fragment(R.layout.fragment_beranda) {
             }
         tulis(view, R.id.isi_beranda_ujian, ujian, R.string.beranda_ujian_kosong)
 
-        val info = DummyData.pengumuman
+        val info = Repo.pengumuman
             .filter { it.terbit }
             .sortedByDescending { it.tanggal }
             .take(2)

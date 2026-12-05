@@ -7,11 +7,11 @@ class StatusStore(context: Context) {
     private val prefs = context.applicationContext
         .getSharedPreferences("kuliahku_lokal", Context.MODE_PRIVATE)
 
-    fun ambil(idTugas: Int): Int {
+    fun ambil(idTugas: String): Int {
         return prefs.getInt(kunci(idTugas), StatusTugas.BELUM)
     }
 
-    fun simpan(idTugas: Int, status: Int) {
+    fun simpan(idTugas: String, status: Int) {
         prefs.edit().putInt(kunci(idTugas), status).apply()
     }
 
@@ -23,5 +23,5 @@ class StatusStore(context: Context) {
         prefs.edit().putString(kunciTeks, nilai).apply()
     }
 
-    private fun kunci(idTugas: Int): String = "status_tugas_" + idTugas
+    private fun kunci(idTugas: String): String = "status_tugas_" + idTugas
 }

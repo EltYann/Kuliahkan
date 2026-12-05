@@ -1,7 +1,7 @@
 package com.Kuliahku.ui
 
 import com.Kuliahku.R
-import com.Kuliahku.data.DummyData
+import com.Kuliahku.data.Repo
 import com.Kuliahku.data.Tanggal
 import java.util.Calendar
 
@@ -17,7 +17,7 @@ class UjianFragment : DaftarFragment() {
         val sekarang = System.currentTimeMillis()
         val namaHari = resources.getStringArray(R.array.hari_nama)
 
-        return DummyData.ujian
+        return Repo.ujian
             .filter { filter == null || it.jenis == filter }
             .sortedBy { it.tanggal }
             .map { ujian ->

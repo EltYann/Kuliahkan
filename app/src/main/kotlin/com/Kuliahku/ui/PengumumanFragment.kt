@@ -1,7 +1,7 @@
 package com.Kuliahku.ui
 
 import com.Kuliahku.R
-import com.Kuliahku.data.DummyData
+import com.Kuliahku.data.Repo
 import com.Kuliahku.data.Tanggal
 
 class PengumumanFragment : DaftarFragment() {
@@ -12,7 +12,7 @@ class PengumumanFragment : DaftarFragment() {
     override fun labelFilter(): List<String> = emptyList()
 
     override fun buatKartu(filter: String?): List<Kartu> {
-        return DummyData.pengumuman
+        return Repo.pengumuman
             .filter { it.terbit }
             .sortedByDescending { it.tanggal }
             .map { info ->

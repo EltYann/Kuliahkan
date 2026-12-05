@@ -5,6 +5,7 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.Kuliahku.R
+import com.Kuliahku.data.Sesi
 
 class LainnyaFragment : Fragment(R.layout.fragment_lainnya) {
 
@@ -16,6 +17,9 @@ class LainnyaFragment : Fragment(R.layout.fragment_lainnya) {
         view.findViewById<View>(R.id.menu_nilai).setOnClickListener { buka(KalkulatorFragment()) }
         view.findViewById<View>(R.id.menu_pengumuman).setOnClickListener { buka(PengumumanFragment()) }
         view.findViewById<View>(R.id.menu_koneksi).setOnClickListener { buka(KoneksiFragment()) }
+        view.findViewById<View>(R.id.menu_admin).setOnClickListener {
+            if (Sesi.masuk()) buka(AdminMenuFragment()) else buka(LoginFragment())
+        }
     }
 
     override fun onStart() {

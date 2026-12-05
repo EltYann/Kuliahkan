@@ -1,7 +1,7 @@
 package com.Kuliahku.ui
 
 import com.Kuliahku.R
-import com.Kuliahku.data.DummyData
+import com.Kuliahku.data.Repo
 
 class KelompokFragment : DaftarFragment() {
 
@@ -9,11 +9,11 @@ class KelompokFragment : DaftarFragment() {
     override val kosongRes: Int = R.string.kelompok_kosong
 
     override fun labelFilter(): List<String> {
-        return DummyData.kelompok.map { it.matkul }.distinct()
+        return Repo.kelompok.map { it.matkul }.distinct()
     }
 
     override fun buatKartu(filter: String?): List<Kartu> {
-        return DummyData.kelompok
+        return Repo.kelompok
             .filter { filter == null || it.matkul == filter }
             .map { kelompok ->
                 val baris = ArrayList<String>()

@@ -1,7 +1,7 @@
 package com.Kuliahku.ui
 
 import com.Kuliahku.R
-import com.Kuliahku.data.DummyData
+import com.Kuliahku.data.Repo
 
 class MateriFragment : DaftarFragment() {
 
@@ -9,11 +9,11 @@ class MateriFragment : DaftarFragment() {
     override val kosongRes: Int = R.string.materi_kosong
 
     override fun labelFilter(): List<String> {
-        return DummyData.materi.map { it.matkul }.distinct()
+        return Repo.materi.map { it.matkul }.distinct()
     }
 
     override fun buatKartu(filter: String?): List<Kartu> {
-        return DummyData.materi
+        return Repo.materi
             .filter { filter == null || it.matkul == filter }
             .sortedWith(compareBy({ it.matkul }, { it.pertemuan }))
             .map { materi ->

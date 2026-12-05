@@ -1,7 +1,7 @@
 package com.Kuliahku.data
 
 data class Ujian(
-    val id: Int,
+    val id: String,
     val matkul: String,
     val jenis: String,
     val tanggal: Long,
@@ -12,7 +12,7 @@ data class Ujian(
 )
 
 data class Kelompok(
-    val id: Int,
+    val id: String,
     val nama: String,
     val matkul: String,
     val ketua: String,
@@ -21,7 +21,7 @@ data class Kelompok(
 )
 
 data class Pengumuman(
-    val id: Int,
+    val id: String,
     val judul: String,
     val isi: String,
     val tanggal: Long,
@@ -30,7 +30,7 @@ data class Pengumuman(
 )
 
 data class Materi(
-    val id: Int,
+    val id: String,
     val matkul: String,
     val pertemuan: Int,
     val judul: String,

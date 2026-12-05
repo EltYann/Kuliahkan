@@ -8,7 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.Kuliahku.R
-import com.Kuliahku.data.DummyData
+import com.Kuliahku.data.Repo
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import java.util.Calendar
@@ -55,7 +55,7 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
 
     private fun tampilkan(idChip: Int, hariIni: Int, kosong: TextView) {
         val hariDipilih = PETA_CHIP[idChip]
-        val semua = DummyData.jadwal
+        val semua = Repo.jadwal
         val hasil = if (hariDipilih == null) semua else semua.filter { it.hari == hariDipilih }
         adapter.ganti(hasil.sortedWith(compareBy({ it.hari }, { it.mulai })), hariIni)
         kosong.visibility = if (hasil.isEmpty()) View.VISIBLE else View.GONE
