@@ -137,7 +137,8 @@ class KalkulatorFragment : Fragment(R.layout.fragment_kalkulator) {
 
         val akhir = jumlah / totalBobot
         teksHasil.text = format(akhir, 2)
-        teksHuruf.text = getString(R.string.format_huruf, huruf(akhir))
+        val mutu = skala(akhir)
+        teksHuruf.text = getString(R.string.format_huruf, mutu[0], mutu[1], mutu[2])
         teksRincian.text = getString(
             R.string.format_rincian,
             format(poin[0], 2), format(poin[1], 2), format(poin[2], 2), format(poin[3], 2)
@@ -148,13 +149,16 @@ class KalkulatorFragment : Fragment(R.layout.fragment_kalkulator) {
         return String.format(Locale.forLanguageTag("id-ID"), "%." + desimal + "f", nilai)
     }
 
-    private fun huruf(nilai: Double): String {
+    private fun skala(nilai: Double): Array<String> {
         return when {
-            nilai >= 85.0 -> "A"
-            nilai >= 70.0 -> "B"
-            nilai >= 55.0 -> "C"
-            nilai >= 40.0 -> "D"
-            else -> "E"
+            nilai >= 86.0 -> arrayOf("A", "4,00", "Unggul")
+            nilai >= 80.0 -> arrayOf("A-", "3,67", "Sangat Baik")
+            nilai >= 75.0 -> arrayOf("B+", "3,33", "Baik")
+            nilai >= 70.0 -> arrayOf("B", "3,00", "Cukup Baik")
+            nilai >= 60.0 -> arrayOf("C+", "2,50", "Cukup")
+            nilai >= 50.0 -> arrayOf("C", "2,00", "Rendah")
+            nilai >= 41.0 -> arrayOf("D", "1,00", "Sangat Rendah")
+            else -> arrayOf("E", "0,00", "Gagal")
         }
     }
 }
