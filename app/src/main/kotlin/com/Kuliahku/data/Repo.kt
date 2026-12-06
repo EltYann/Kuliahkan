@@ -33,6 +33,7 @@ object Repo {
     )
     private val cache = HashMap<String, String>()
     private var sedangMuat = false
+    private var generasi = 0
 
     fun mulai(konteks: Context) {
         val p = konteks.applicationContext.getSharedPreferences("kuliahku_cache", Context.MODE_PRIVATE)
@@ -46,19 +47,21 @@ object Repo {
     }
 
     fun segarkan(setelah: (Boolean) -> Unit) {
-        if (!SupabaseClient.siap() || sedangMuat) {
+        if (!SupabaseClient.siap() || !Sesi.masuk() || sedangMuat) {
             setelah(false)
             return
         }
         sedangMuat = true
+        val sesiIni = generasi
         var sisa = sumber.size
         var berubah = false
         var adaGagal = false
 
         for (nama in sumber) {
-            SupabaseClient.ambil(
-                nama + "?select=*",
+            Sesi.panggil(
+                "GET", "rest/v1/" + nama + "?select=*", null, emptyMap(),
                 { isi ->
+                    if (sesiIni != generasi) return@panggil
                     if (cache[nama] != isi) {
                         cache[nama] = isi
                         prefs?.edit()?.putString(nama, isi)?.apply()
@@ -68,12 +71,25 @@ object Repo {
                     selesaiSatu(sisa, berubah, adaGagal, setelah)
                 },
                 { _, _ ->
+                    if (sesiIni != generasi) return@panggil
                     adaGagal = true
                     sisa -= 1
                     selesaiSatu(sisa, berubah, adaGagal, setelah)
                 }
             )
         }
+    }
+
+    fun kosongkan() {
+        generasi += 1
+        for (nama in sumber) {
+            cache[nama] = "[]"
+        }
+        prefs?.edit()?.clear()?.apply()
+        terakhirBerhasil = 0L
+        offline = false
+        sedangMuat = false
+        susun()
     }
 
     private fun selesaiSatu(sisa: Int, berubah: Boolean, adaGagal: Boolean, setelah: (Boolean) -> Unit) {

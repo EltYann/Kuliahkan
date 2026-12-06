@@ -16,7 +16,16 @@ import org.json.JSONObject
 
 class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
 
-    private class Akun(val id: String, val email: String, val peran: String)
+    private class Akun(
+        val id: String,
+        val email: String,
+        val nama: String,
+        val nim: String,
+        val kelas: String,
+        val peran: String
+    ) {
+        fun judul(): String = if (nama.isNotBlank()) nama else email
+    }
 
     private lateinit var status: TextView
     private val adapter = AdminAdapter { posisi, aksi -> klik(posisi, aksi) }
@@ -61,7 +70,7 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
 
     private fun muatProfil(peta: Map<String, String>) {
         Sesi.panggil(
-            "GET", "rest/v1/profiles?select=id,email&order=email.asc", null, emptyMap(),
+            "GET", "rest/v1/profiles?select=id,email,full_name,nim,class_id", null, emptyMap(),
             { isi ->
                 aman {
                     val larik = JSONArray(isi)
@@ -69,9 +78,20 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
                     for (i in 0 until larik.length()) {
                         val o = larik.getJSONObject(i)
                         val id = o.getString("id")
-                        hasil.add(Akun(id, o.optString("email", "(tanpa email)"), peta[id] ?: ""))
+                        hasil.add(
+                            Akun(
+                                id,
+                                teks(o, "email"),
+                                teks(o, "full_name"),
+                                teks(o, "nim"),
+                                teks(o, "class_id"),
+                                peta[id] ?: ""
+                            )
+                        )
                     }
-                    akun = hasil.sortedWith(compareBy({ urutPeran(it.peran) }, { it.email }))
+                    akun = hasil.sortedWith(
+                        compareBy({ urutPeran(it.peran) }, { it.kelas }, { it.judul().lowercase() })
+                    )
                     tampilkan()
                 }
             },
@@ -79,6 +99,10 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
                 aman { status.text = "Gagal memuat: " + SupabaseClient.pesanError(kode, isi) }
             }
         )
+    }
+
+    private fun teks(o: JSONObject, kunci: String): String {
+        return if (o.isNull(kunci)) "" else o.getString(kunci)
     }
 
     private fun urutPeran(peran: String): Int {
@@ -103,7 +127,11 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
                 else -> "Jadikan admin"
             }
             val hapus = if (a.peran == "super_admin") "" else "Hapus akun"
-            baris.add(BarisAdmin(a.email, label, aksi, hapus))
+            val rincian = ArrayList<String>()
+            rincian.add(label)
+            if (a.nim.isNotBlank()) rincian.add(a.nim)
+            rincian.add(if (a.kelas.isBlank()) "tanpa kelas" else a.kelas)
+            baris.add(BarisAdmin(a.judul(), rincian.joinToString(" - "), aksi, hapus))
         }
         adapter.ganti(baris)
         if (baris.isEmpty()) {
@@ -120,7 +148,7 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
             if (a.peran == "super_admin") return
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Hapus akun ini?")
-                .setMessage(a.email + "\n\nAkun akan dihapus permanen dan tidak bisa masuk lagi.")
+                .setMessage(a.judul() + "\n\nAkun akan dihapus permanen dan tidak bisa masuk lagi.")
                 .setNegativeButton(R.string.admin_batal, null)
                 .setPositiveButton(R.string.admin_hapus) { _, _ -> hapusAkun(a) }
                 .show()
@@ -129,7 +157,7 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
         if (a.peran == "admin") {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.kelola_cabut_judul)
-                .setMessage(a.email)
+                .setMessage(a.judul())
                 .setNegativeButton(R.string.admin_batal, null)
                 .setPositiveButton(R.string.kelola_cabut) { _, _ -> cabut(a) }
                 .show()
@@ -144,7 +172,7 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
             "POST", "rest/v1/rpc/hapus_akun", badan, emptyMap(),
             {
                 aman {
-                    kabar("Akun " + a.email + " dihapus")
+                    kabar("Akun " + a.judul() + " dihapus")
                     muat()
                 }
             },
@@ -160,7 +188,7 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
             "POST", "rest/v1/admin_roles", badan, mapOf("Prefer" to "return=minimal"),
             {
                 aman {
-                    kabar(a.email + " sekarang admin")
+                    kabar(a.judul() + " sekarang admin")
                     muat()
                 }
             },
@@ -179,7 +207,7 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
                     if (JSONArray(isi).length() == 0) {
                         kabar(getString(R.string.admin_hapus_ditolak))
                     } else {
-                        kabar("Hak admin " + a.email + " dicabut")
+                        kabar("Hak admin " + a.judul() + " dicabut")
                     }
                     muat()
                 }

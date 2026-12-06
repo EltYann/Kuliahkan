@@ -6,6 +6,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.Kuliahku.R
+import com.Kuliahku.data.Sesi
 import com.Kuliahku.data.SupabaseClient
 import com.google.android.material.button.MaterialButton
 import org.json.JSONArray
@@ -38,8 +39,8 @@ class KoneksiFragment : Fragment(R.layout.fragment_koneksi) {
         baris[2] = getString(R.string.format_baris_tes, getString(R.string.koneksi_audit), menguji)
         tampilkan()
 
-        SupabaseClient.ambil(
-            "schedules?select=id&limit=50",
+        Sesi.panggil(
+            "GET", "rest/v1/schedules?select=id&limit=50", null, emptyMap(),
             { isi ->
                 aman {
                     val jumlah = JSONArray(isi).length()
@@ -52,33 +53,30 @@ class KoneksiFragment : Fragment(R.layout.fragment_koneksi) {
         )
 
         SupabaseClient.ambil(
-            "announcements?select=title,published",
+            "schedules?select=id&limit=1",
             { isi ->
                 aman {
-                    val data = JSONArray(isi)
-                    var bocor = false
-                    for (i in 0 until data.length()) {
-                        if (!data.getJSONObject(i).optBoolean("published", false)) bocor = true
-                    }
-                    val teks = if (bocor) {
+                    val teks = if (JSONArray(isi).length() > 0) {
                         getString(R.string.koneksi_bocor)
                     } else {
-                        getString(R.string.koneksi_ok_jumlah, data.length())
+                        getString(R.string.koneksi_ditolak, "kosong")
                     }
                     isiBaris(1, R.string.koneksi_pengumuman, teks)
                 }
             },
-            { kode, isi ->
-                aman { isiBaris(1, R.string.koneksi_pengumuman, getString(R.string.koneksi_gagal, pesan(kode, isi))) }
+            { kode, _ ->
+                aman { isiBaris(1, R.string.koneksi_pengumuman, getString(R.string.koneksi_ditolak, "HTTP " + kode)) }
             }
         )
 
-        SupabaseClient.ambil(
-            "audit_logs?select=id&limit=1",
+        Sesi.panggil(
+            "GET", "rest/v1/audit_logs?select=id&limit=1", null, emptyMap(),
             { isi ->
                 aman {
                     val jumlah = JSONArray(isi).length()
-                    val teks = if (jumlah == 0) {
+                    val teks = if (Sesi.superAdmin()) {
+                        getString(R.string.koneksi_ok_jumlah, jumlah)
+                    } else if (jumlah == 0) {
                         getString(R.string.koneksi_ditolak, "kosong")
                     } else {
                         getString(R.string.koneksi_audit_bocor)

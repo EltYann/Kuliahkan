@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -14,6 +15,7 @@ import com.Kuliahku.data.Sesi
 import com.Kuliahku.ui.BerandaFragment
 import com.Kuliahku.ui.JadwalFragment
 import com.Kuliahku.ui.LainnyaFragment
+import com.Kuliahku.ui.LoginFragment
 import com.Kuliahku.ui.PelaporGalat
 import com.Kuliahku.ui.MateriFragment
 import com.Kuliahku.ui.TugasFragment
@@ -22,6 +24,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 class MainActivity : AppCompatActivity() {
 
     private lateinit var nav: BottomNavigationView
+    private var layarLogin = false
     private val pengatur = Handler(Looper.getMainLooper())
     private val pemuat = object : Runnable {
         override fun run() {
@@ -45,8 +48,16 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
-        if (savedInstanceState == null) {
-            nav.selectedItemId = R.id.nav_beranda
+        Sesi.saatKeluar = { tampilkanLogin() }
+
+        if (!Sesi.masuk()) {
+            tampilkanLogin()
+        } else {
+            nav.visibility = View.VISIBLE
+            if (savedInstanceState == null) {
+                nav.selectedItemId = R.id.nav_beranda
+            }
+            Sesi.segarkanAkun { _, _ -> ulangiHalaman() }
         }
 
         Repo.saatBerubah = { ulangiHalaman() }
@@ -76,11 +87,32 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         Repo.saatBerubah = null
+        Sesi.saatKeluar = null
         super.onDestroy()
+    }
+
+    fun tampilkanLogin() {
+        if (isFinishing || isDestroyed) return
+        layarLogin = true
+        nav.visibility = View.GONE
+        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.container, LoginFragment())
+            .commitAllowingStateLoss()
+    }
+
+    fun sesudahMasuk() {
+        if (isFinishing || isDestroyed) return
+        layarLogin = false
+        nav.visibility = View.VISIBLE
+        nav.selectedItemId = R.id.nav_beranda
+        tampilkan(buatHalaman(R.id.nav_beranda))
+        Repo.segarkan { }
     }
 
     private fun ulangiHalaman() {
         if (isFinishing || isDestroyed) return
+        if (layarLogin || !Sesi.masuk()) return
         if (supportFragmentManager.backStackEntryCount > 0) return
         tampilkan(buatHalaman(nav.selectedItemId))
     }

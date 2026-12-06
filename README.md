@@ -1,6 +1,6 @@
 # Kuliahku
 
-Aplikasi Android info kuliah untuk satu kelas. Mahasiswa membuka aplikasi tanpa login dan hanya membaca. Admin kelas login untuk mengelola data. Dibuat sepenuhnya dari HP dengan CodeAssist, Kotlin, dan Supabase Free (biaya Rp0).
+Aplikasi Android info kuliah untuk banyak kelas. Semua pengguna wajib login. Setiap akun tergabung di satu kelas dan hanya bisa melihat data kelasnya. Anggota hanya membaca, admin kelas mengelola data kelasnya, Super Admin mengelola akun. Dibuat sepenuhnya dari HP dengan CodeAssist, Kotlin, dan Supabase Free (biaya Rp0).
 
 ## Fitur
 
@@ -13,7 +13,9 @@ Aplikasi Android info kuliah untuk satu kelas. Mahasiswa membuka aplikasi tanpa 
 - Kalkulator nilai dengan bobot yang bisa diubah
 - Pengumuman (admin bisa menyimpan draf)
 - Panel admin: tambah, ubah, hapus dengan konfirmasi hapus
-- Super Admin: menyetujui atau mencabut hak admin, melihat riwayat perubahan
+- Login pakai NIM (atau email) dan kata sandi; anggota baru bisa daftar sendiri dengan kode kelas
+- Ubah kata sandi dan keluar dari menu Lainnya
+- Super Admin: melihat semua akun, menjadikan atau mencabut admin, menghapus akun, melihat riwayat perubahan
 - Data disimpan di HP sebagai cadangan offline, diperbarui otomatis tiap 90 detik saat aplikasi terbuka
 - Notifikasi pengingat tugas (H-1 pukul 08.00 dan 3 jam sebelum deadline) dan ujian (H-1 pukul 08.00)
 
@@ -25,22 +27,37 @@ Aplikasi Android info kuliah untuk satu kelas. Mahasiswa membuka aplikasi tanpa 
 - `supabase/seed.sql`: data contoh
 - `supabase/02_profil_otomatis.sql`: mengisi tabel profil otomatis saat ada akun baru
 - `supabase/03_hapus_akun.sql`: fungsi untuk Super Admin menghapus akun dari aplikasi
+- `supabase/04_multikelas.sql`: tabel kelas, kebijakan data per kelas, data wajib login, daftar dengan kode kelas
 
 ## Setup Supabase
 
 1. Buat project di supabase.com (Free).
-2. Jalankan isi `schema.sql`, `seed.sql`, `02_profil_otomatis.sql`, lalu `03_hapus_akun.sql` di SQL Editor (tempel isinya, bukan nama file).
+2. Jalankan isi `schema.sql`, `seed.sql`, `02_profil_otomatis.sql`, `03_hapus_akun.sql`, lalu `04_multikelas.sql` di SQL Editor (tempel isinya, bukan nama file). Kode kelas pertama dibuat acak oleh `04_multikelas.sql`; lihat di tabel `classes`.
 3. Buat akun Super Admin di Authentication > Users (centang Auto Confirm), lalu jalankan di SQL Editor:
    `insert into public.admin_roles (user_id, role) values ('UID_AKUN', 'super_admin');`
 4. Isi `SupabaseConfig.kt` dengan Project URL dan anon/publishable key.
+5. Di Authentication > Sign In / Providers > Email, matikan Confirm email agar pendaftaran dengan NIM langsung aktif (email NIM di aplikasi hanya nama akun, bukan alamat sungguhan).
+
+## Menambah kelas baru
+
+Jalankan di SQL Editor (ganti id, nama, dan kode; kode dipakai anggota untuk mendaftar di aplikasi):
+
+`insert into public.classes (id, name, join_code) values ('kelas-b', 'Nama Kelas B', upper(substr(md5(random()::text), 1, 8)));`
+
+Lihat kodenya dengan `select id, name, join_code from public.classes;`. Bagikan kode itu ke kelas yang bersangkutan. Setelah admin kelas itu mendaftar, Super Admin menjadikannya admin lewat menu Kelola Admin.
+
+Daftar nama dan sandi awal anggota tidak disimpan di repo ini. Buat akun anggota lewat pendaftaran di aplikasi atau skrip yang dijalankan sendiri di SQL Editor.
 
 Jangan pernah memasukkan service_role atau secret key ke aplikasi atau repo ini.
 
 ## Keamanan
 
 - Akses data dijaga Row Level Security di server, bukan hanya disembunyikan di layar.
-- Publik hanya bisa membaca. Draf pengumuman, log audit, dan peran admin tidak terbaca publik.
-- Akun baru yang mendaftar tidak punya hak apa pun sampai Super Admin menyetujui.
+- Tanpa login tidak ada data yang terbaca. Setelah login, data dibatasi ke kelas akun itu oleh kebijakan RLS.
+- Draf pengumuman hanya terlihat admin kelasnya. Log audit hanya terlihat Super Admin.
+- Akun baru yang mendaftar hanya jadi anggota (baca saja) sampai dijadikan admin.
+- Anggota tidak bisa pindah kelas sendiri; kelas ditentukan saat akun dibuat dari kode kelas.
+- Sandi awal yang dibagikan sama untuk semua anggota sebaiknya diganti lewat menu Ubah sandi, terutama sebelum akun dijadikan admin.
 - Kunci anon/publishable memang dirancang bisa berada di aplikasi.
 
 ## Build release di CodeAssist

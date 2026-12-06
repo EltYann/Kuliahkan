@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.Kuliahku.R
 import com.Kuliahku.data.Sesi
-import com.google.android.material.button.MaterialButton
 
 class AdminMenuFragment : Fragment(R.layout.fragment_admin_menu) {
 
@@ -30,24 +29,7 @@ class AdminMenuFragment : Fragment(R.layout.fragment_admin_menu) {
         kartuKelola.setOnClickListener { bukaHalaman(KelolaAdminFragment()) }
         kartuRiwayat.setOnClickListener { bukaHalaman(RiwayatFragment()) }
 
-        view.findViewById<MaterialButton>(R.id.tombol_keluar).setOnClickListener {
-            Sesi.keluar()
-            tutupHalaman()
-        }
-
         tampilkanAkun()
-
-        Sesi.cekPeran { ok, pesan ->
-            aman {
-                if (!ok && Sesi.peran.isEmpty()) {
-                    Sesi.keluar()
-                    kabar(pesan)
-                    tutupHalaman()
-                } else {
-                    tampilkanAkun()
-                }
-            }
-        }
     }
 
     override fun onStart() {
@@ -56,7 +38,7 @@ class AdminMenuFragment : Fragment(R.layout.fragment_admin_menu) {
     }
 
     private fun tampilkanAkun() {
-        akun.text = Sesi.email + " (" + Sesi.labelPeran() + ")"
+        akun.text = Sesi.namaTampil() + " (" + Sesi.labelPeran() + ")"
         val tampilSuper = if (Sesi.superAdmin()) View.VISIBLE else View.GONE
         kartuKelola.visibility = tampilSuper
         kartuRiwayat.visibility = tampilSuper
