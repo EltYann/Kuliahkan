@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
@@ -189,7 +190,9 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/m_hero_card"
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -201,20 +204,22 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/kalk_hasil"
-                    android:textAppearance="?attr/textAppearanceLabelLarge"/>
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="@color/m_on_hero_variant"/>
 
                 <TextView
                     android:id="@+id/teks_hasil_nilai"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                    android:textColor="?attr/colorPrimary"/>
+                    android:textAppearance="?attr/textAppearanceHeadlineLarge"
+                    android:textColor="@color/m_accent"/>
 
                 <TextView
                     android:id="@+id/teks_hasil_huruf"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"/>
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/m_on_hero"/>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

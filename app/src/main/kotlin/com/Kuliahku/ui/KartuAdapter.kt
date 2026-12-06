@@ -3,6 +3,7 @@ package com.Kuliahku.ui
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.Kuliahku.R
@@ -20,6 +21,7 @@ class KartuAdapter(
     }
 
     class Holder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val ikon: ImageView = itemView.findViewById(R.id.kartu_ikon)
         val judul: TextView = itemView.findViewById(R.id.kartu_judul)
         val badge: TextView = itemView.findViewById(R.id.kartu_badge)
         val sub: TextView = itemView.findViewById(R.id.kartu_sub)
@@ -42,8 +44,23 @@ class KartuAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val item = daftar[position]
 
+        val konteks = holder.itemView.context
+        val warna = if (item.warna != 0) item.warna else Warna.untuk(item.judul)
+
         holder.judul.text = item.judul
         holder.sub.text = item.sub
+
+        if (item.ikon != 0) {
+            holder.ikon.visibility = View.VISIBLE
+            holder.ikon.background = Warna.kotak(konteks, warna, 12)
+            holder.ikon.setImageResource(item.ikon)
+            holder.ikon.setColorFilter(warna)
+        } else {
+            holder.ikon.visibility = View.GONE
+        }
+
+        holder.badge.background = Warna.kotak(konteks, warna, 8)
+        holder.badge.setTextColor(warna)
 
         aturTeks(holder.badge, item.badge)
         aturTeks(holder.isi, item.isi)
@@ -56,6 +73,7 @@ class KartuAdapter(
                 val tautan = item.tautan[i]
                 tombol.visibility = View.VISIBLE
                 tombol.text = tautan.label
+                if (tautan.ikon != 0) tombol.setIconResource(tautan.ikon)
                 tombol.setOnClickListener { bukaLink(tautan.alamat) }
             } else {
                 tombol.visibility = View.GONE

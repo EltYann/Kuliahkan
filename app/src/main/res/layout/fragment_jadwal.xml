@@ -81,6 +81,10 @@
 
         <TextView
             android:id="@+id/teks_kosong"
+            android:drawablePadding="12dp"
+            android:drawableTint="?attr/colorOutline"
+            android:drawableTop="@drawable/ic_i_kotak"
+            android:gravity="center"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"

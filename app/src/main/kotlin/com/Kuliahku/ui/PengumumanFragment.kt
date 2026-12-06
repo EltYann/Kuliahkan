@@ -21,7 +21,9 @@ class PengumumanFragment : DaftarFragment() {
                     sub = getString(R.string.format_pengumuman_sub, Tanggal.format(info.tanggal), info.pembuat),
                     isi = info.isi,
                     badge = "",
-                    tautan = emptyList()
+                    tautan = emptyList(),
+                    ikon = R.drawable.ic_i_lonceng,
+                    warna = Warna.BIRU
                 )
             }
     }

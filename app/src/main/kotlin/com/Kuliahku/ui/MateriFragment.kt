@@ -19,20 +19,22 @@ class MateriFragment : DaftarFragment() {
             .map { materi ->
                 val tautan = ArrayList<Tautan>()
                 if (materi.linkPdf.isNotBlank()) {
-                    tautan.add(Tautan(getString(R.string.tautan_pdf), materi.linkPdf))
+                    tautan.add(Tautan(getString(R.string.tautan_pdf), materi.linkPdf, R.drawable.ic_i_berkas))
                 }
                 if (materi.linkDokumen.isNotBlank()) {
-                    tautan.add(Tautan(getString(R.string.tautan_dokumen), materi.linkDokumen))
+                    tautan.add(Tautan(getString(R.string.tautan_dokumen), materi.linkDokumen, R.drawable.ic_i_berkas))
                 }
                 if (materi.linkVideo.isNotBlank()) {
-                    tautan.add(Tautan(getString(R.string.tautan_video), materi.linkVideo))
+                    tautan.add(Tautan(getString(R.string.tautan_video), materi.linkVideo, R.drawable.ic_i_video))
                 }
                 Kartu(
                     judul = getString(R.string.format_pertemuan, materi.pertemuan, materi.judul),
                     sub = materi.matkul,
                     isi = materi.deskripsi,
                     badge = "",
-                    tautan = tautan
+                    tautan = tautan,
+                    ikon = R.drawable.ic_i_buku,
+                    warna = Warna.untuk(materi.matkul)
                 )
             }
     }

@@ -1,6 +1,7 @@
 package com.Kuliahku.ui
 
 import android.content.res.ColorStateList
+import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -28,6 +29,8 @@ class TugasAdapter(
     }
 
     class Holder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val strip: View = itemView.findViewById(R.id.strip_tugas)
+        val badgeSisa: TextView = itemView.findViewById(R.id.badge_sisa)
         val judul: TextView = itemView.findViewById(R.id.teks_judul_tugas)
         val matkul: TextView = itemView.findViewById(R.id.teks_matkul_tugas)
         val deskripsi: TextView = itemView.findViewById(R.id.teks_deskripsi_tugas)
@@ -53,7 +56,30 @@ class TugasAdapter(
         val sisa = Tanggal.selisihHari(System.currentTimeMillis(), item.deadline)
         val terlambat = sisa < 0 && status != StatusTugas.SELESAI
 
+        val warnaMatkul = Warna.untuk(item.matkul)
+        val warnaStatus = when {
+            status == StatusTugas.SELESAI -> Warna.HIJAU
+            sisa < 0 -> Warna.MERAH
+            sisa <= 2 -> Warna.KUNING
+            else -> Warna.TOSCA
+        }
+        val teksSisa = when {
+            status == StatusTugas.SELESAI -> "Selesai"
+            else -> Teks.sisaHari(konteks, sisa)
+        }
+
+        holder.strip.setBackgroundColor(warnaMatkul)
+        holder.badgeSisa.text = teksSisa
+        holder.badgeSisa.setTextColor(warnaStatus)
+        holder.badgeSisa.background = Warna.kotak(konteks, warnaStatus, 8)
         holder.judul.text = item.judul
+        if (status == StatusTugas.SELESAI) {
+            holder.judul.paintFlags = holder.judul.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+            holder.itemView.alpha = 0.75f
+        } else {
+            holder.judul.paintFlags = holder.judul.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
+            holder.itemView.alpha = 1f
+        }
         holder.matkul.text = item.matkul
         holder.deskripsi.text = item.deskripsi
         holder.diberikan.text = konteks.getString(R.string.format_diberikan, Tanggal.format(item.diberikan))

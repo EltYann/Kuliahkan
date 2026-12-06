@@ -25,5 +25,6 @@
     <color name="m_container">#FF1C2541</color>
     <color name="m_container_high">#FF243051</color>
     <color name="m_container_highest">#FF2C3A5C</color>
+    <color name="m_hero_end">#FF1F2D4D</color>
     <color name="terlambat">#FFF2B8B5</color>
 </resources>

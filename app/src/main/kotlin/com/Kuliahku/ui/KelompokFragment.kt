@@ -27,7 +27,9 @@ class KelompokFragment : DaftarFragment() {
                     sub = kelompok.matkul,
                     isi = baris.joinToString("\n"),
                     badge = "",
-                    tautan = emptyList()
+                    tautan = emptyList(),
+                    ikon = R.drawable.ic_i_grup,
+                    warna = Warna.untuk(kelompok.matkul)
                 )
             }
     }

@@ -31,5 +31,18 @@
     <color name="m_on_hero">#FFFFFFFF</color>
     <color name="m_on_hero_variant">#FFA9B8CB</color>
     <color name="m_accent">#FF5BC0BE</color>
+    <color name="m_hero_end">#FF2E4A6B</color>
+    <color name="acc_blue">#FF3F7DD6</color>
+    <color name="acc_violet">#FF7A6CD0</color>
+    <color name="acc_coral">#FFE0605E</color>
+    <color name="acc_green">#FF2FA37A</color>
+    <color name="acc_amber">#FFD99A1E</color>
+    <color name="acc_teal">#FF2E9E9C</color>
+    <color name="acc_blue_bg">#293F7DD6</color>
+    <color name="acc_violet_bg">#297A6CD0</color>
+    <color name="acc_coral_bg">#29E0605E</color>
+    <color name="acc_green_bg">#292FA37A</color>
+    <color name="acc_amber_bg">#29D99A1E</color>
+    <color name="acc_teal_bg">#295BC0BE</color>
     <color name="terlambat">#FFB3261E</color>
 </resources>

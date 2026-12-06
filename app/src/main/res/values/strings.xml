@@ -80,6 +80,9 @@
     <string name="sapaan_siang">Selamat siang</string>
     <string name="sapaan_sore">Selamat sore</string>
     <string name="sapaan_malam">Selamat malam</string>
+    <string name="stat_label_jadwal">Kuliah hari ini</string>
+    <string name="stat_label_tugas">Tugas aktif</string>
+    <string name="stat_label_ujian">Ujian lagi</string>
     <string name="format_sapaan">%1$s, %2$s</string>
     <string name="format_tanggal_lengkap">%1$s, %2$s</string>
     <string name="beranda_jadwal">Jadwal hari ini</string>

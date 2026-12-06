@@ -2,7 +2,8 @@ package com.Kuliahku.ui
 
 data class Tautan(
     val label: String,
-    val alamat: String
+    val alamat: String,
+    val ikon: Int = 0
 )
 
 data class Kartu(
@@ -10,5 +11,7 @@ data class Kartu(
     val sub: String,
     val isi: String,
     val badge: String,
-    val tautan: List<Tautan>
+    val tautan: List<Tautan>,
+    val ikon: Int = 0,
+    val warna: Int = 0
 )
