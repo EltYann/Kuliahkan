@@ -26,6 +26,7 @@ class JadwalFragment : Fragment(R.layout.fragment_jadwal) {
         val grup = view.findViewById<ChipGroup>(R.id.chip_hari)
 
         val daftar = view.findViewById<RecyclerView>(R.id.daftar_jadwal)
+        pasangTarikSegar(view, daftar)
         daftar.layoutManager = LinearLayoutManager(requireContext())
         daftar.adapter = adapter
 

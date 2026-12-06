@@ -19,6 +19,7 @@ class BerandaFragment : Fragment(R.layout.fragment_beranda) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        pasangTarikSegar(view, view.findViewById(R.id.gulir_beranda))
     }
 
     override fun onStart() {

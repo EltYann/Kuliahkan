@@ -32,6 +32,7 @@ abstract class DaftarFragment : Fragment(R.layout.fragment_daftar) {
         kosong.setText(kosongRes)
 
         val daftar = view.findViewById<RecyclerView>(R.id.daftar_kartu)
+        pasangTarikSegar(view, daftar)
         daftar.layoutManager = LinearLayoutManager(requireContext())
         daftar.adapter = adapter
 

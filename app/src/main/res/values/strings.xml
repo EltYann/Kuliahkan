@@ -98,12 +98,17 @@
     <string name="format_baris_ujian">%1$s %2$s, %3$s (%4$s)</string>
     <string name="format_baris_pengumuman">%1$s (%2$s)</string>
 
-    <string name="kalk_petunjuk">Isi nilai (0 sampai 100) dan bobot tiap komponen. Bobot disimpan di perangkat ini.</string>
+    <string name="kalk_petunjuk">Nilai akhir = absen + tugas + UTS + UAS sesuai bobot. Absen dihitung dari jumlah hadir dibagi total pertemuan satu semester, lalu dikali 100. Bobot bisa kamu ubah dan disimpan di perangkat ini.</string>
     <string name="kalk_tugas">Tugas</string>
-    <string name="kalk_kuis">Kuis</string>
+    <string name="kalk_absen">Absen</string>
     <string name="kalk_uts">UTS</string>
     <string name="kalk_uas">UAS</string>
-    <string name="kalk_hint_nilai">Nilai</string>
+    <string name="kalk_hint_nilai">Nilai (0-100)</string>
+    <string name="kalk_hint_hadir">Hadir</string>
+    <string name="kalk_hint_total">Total pertemuan</string>
+    <string name="format_absen_hasil">Nilai absen %1$s (hadir %2$s dari %3$s pertemuan)</string>
+    <string name="kalk_absen_kosong">Isi jumlah hadir dan total pertemuan.</string>
+    <string name="format_rincian">Absen %1$s, tugas %2$s, UTS %3$s, UAS %4$s</string>
     <string name="kalk_hint_bobot">Bobot persen</string>
     <string name="kalk_hasil">Perkiraan nilai akhir</string>
     <string name="format_huruf">Nilai huruf: %1$s</string>
@@ -183,4 +188,5 @@
     <string name="admin_menu_riwayat">Riwayat Perubahan (Super Admin)</string>
     <string name="judul_riwayat">Riwayat Perubahan</string>
     <string name="riwayat_kosong">Belum ada riwayat.</string>
+    <string name="segar_gagal">Tidak bisa terhubung ke server. Menampilkan data tersimpan.</string>
 </resources>

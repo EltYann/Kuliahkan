@@ -32,6 +32,7 @@ class TugasFragment : Fragment(R.layout.fragment_tugas) {
         kosong = view.findViewById(R.id.teks_kosong_tugas)
 
         val daftar = view.findViewById<RecyclerView>(R.id.daftar_tugas)
+        pasangTarikSegar(view, daftar)
         adapter = TugasAdapter(
             store,
             { alamat -> bukaLink(alamat) },
