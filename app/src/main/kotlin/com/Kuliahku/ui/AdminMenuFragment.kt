@@ -13,11 +13,13 @@ class AdminMenuFragment : Fragment(R.layout.fragment_admin_menu) {
 
     private lateinit var akun: TextView
     private lateinit var kartuKelola: View
+    private lateinit var kartuRiwayat: View
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         akun = view.findViewById(R.id.teks_akun_admin)
         kartuKelola = view.findViewById(R.id.admin_kelola)
+        kartuRiwayat = view.findViewById(R.id.admin_riwayat)
 
         pasang(view, R.id.admin_jadwal, "jadwal")
         pasang(view, R.id.admin_tugas, "tugas")
@@ -26,6 +28,7 @@ class AdminMenuFragment : Fragment(R.layout.fragment_admin_menu) {
         pasang(view, R.id.admin_kelompok, "kelompok")
         pasang(view, R.id.admin_pengumuman, "pengumuman")
         kartuKelola.setOnClickListener { bukaHalaman(KelolaAdminFragment()) }
+        kartuRiwayat.setOnClickListener { bukaHalaman(RiwayatFragment()) }
 
         view.findViewById<MaterialButton>(R.id.tombol_keluar).setOnClickListener {
             Sesi.keluar()
@@ -54,7 +57,9 @@ class AdminMenuFragment : Fragment(R.layout.fragment_admin_menu) {
 
     private fun tampilkanAkun() {
         akun.text = Sesi.email + " (" + Sesi.labelPeran() + ")"
-        kartuKelola.visibility = if (Sesi.superAdmin()) View.VISIBLE else View.GONE
+        val tampilSuper = if (Sesi.superAdmin()) View.VISIBLE else View.GONE
+        kartuKelola.visibility = tampilSuper
+        kartuRiwayat.visibility = tampilSuper
     }
 
     private fun pasang(view: View, idKartu: Int, kunci: String) {

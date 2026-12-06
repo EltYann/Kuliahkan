@@ -21,7 +21,13 @@ object Repo {
 
     var saatBerubah: (() -> Unit)? = null
 
+    var offline: Boolean = false
+        private set
+    var terakhirBerhasil: Long = 0L
+        private set
+
     private var prefs: SharedPreferences? = null
+    private var konteksApp: Context? = null
     private val sumber = listOf(
         "schedules", "assignments", "materials", "exams", "groups", "group_members", "announcements"
     )
@@ -31,6 +37,8 @@ object Repo {
     fun mulai(konteks: Context) {
         val p = konteks.applicationContext.getSharedPreferences("kuliahku_cache", Context.MODE_PRIVATE)
         prefs = p
+        konteksApp = konteks.applicationContext
+        terakhirBerhasil = p.getLong("terakhir_berhasil", 0L)
         for (nama in sumber) {
             cache[nama] = p.getString(nama, "[]") ?: "[]"
         }
@@ -45,6 +53,7 @@ object Repo {
         sedangMuat = true
         var sisa = sumber.size
         var berubah = false
+        var adaGagal = false
 
         for (nama in sumber) {
             SupabaseClient.ambil(
@@ -56,23 +65,28 @@ object Repo {
                         berubah = true
                     }
                     sisa -= 1
-                    selesaiSatu(sisa, berubah, setelah)
+                    selesaiSatu(sisa, berubah, adaGagal, setelah)
                 },
                 { _, _ ->
+                    adaGagal = true
                     sisa -= 1
-                    selesaiSatu(sisa, berubah, setelah)
+                    selesaiSatu(sisa, berubah, adaGagal, setelah)
                 }
             )
         }
     }
 
-    private fun selesaiSatu(sisa: Int, berubah: Boolean, setelah: (Boolean) -> Unit) {
+    private fun selesaiSatu(sisa: Int, berubah: Boolean, adaGagal: Boolean, setelah: (Boolean) -> Unit) {
         if (sisa > 0) return
         sedangMuat = false
-        if (berubah) {
-            susun()
-            saatBerubah?.invoke()
+        val sebelum = offline
+        offline = adaGagal
+        if (!adaGagal) {
+            terakhirBerhasil = System.currentTimeMillis()
+            prefs?.edit()?.putLong("terakhir_berhasil", terakhirBerhasil)?.apply()
         }
+        if (berubah) susun()
+        if (berubah || sebelum != offline) saatBerubah?.invoke()
         setelah(berubah)
     }
 
@@ -201,5 +215,13 @@ object Repo {
             }
         }
         pengumuman = hasilInfo
+
+        val k = konteksApp
+        if (k != null) {
+            try {
+                Pengingat.jadwalkan(k)
+            } catch (e: Exception) {
+            }
+        }
     }
 }

@@ -43,6 +43,14 @@ class BerandaFragment : Fragment(R.layout.fragment_beranda) {
         view.findViewById<TextView>(R.id.teks_tanggal).text =
             getString(R.string.format_tanggal_lengkap, namaHari[hariIni - 1], Tanggal.format(sekarang))
 
+        val waktuData = if (Repo.terakhirBerhasil > 0L) Tanggal.keLokal(Repo.terakhirBerhasil) else "-"
+        val teksStatus = if (Repo.offline) {
+            getString(R.string.status_offline, waktuData)
+        } else {
+            getString(R.string.status_terbaru, waktuData)
+        }
+        view.findViewById<TextView>(R.id.teks_status_data).text = teksStatus
+
         val jadwal = Repo.jadwal
             .filter { it.hari == hariIni }
             .sortedBy { it.mulai }

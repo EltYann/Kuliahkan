@@ -160,4 +160,10 @@
     <string name="form_lengkapi">Lengkapi kolom yang wajib diisi.</string>
     <string name="form_menyimpan">Menyimpan...</string>
     <string name="form_tersimpan">Tersimpan</string>
+
+    <string name="status_offline">Offline. Menampilkan data tersimpan (terakhir diperbarui %1$s)</string>
+    <string name="status_terbaru">Data diperbarui %1$s</string>
+    <string name="admin_menu_riwayat">Riwayat Perubahan (Super Admin)</string>
+    <string name="judul_riwayat">Riwayat Perubahan</string>
+    <string name="riwayat_kosong">Belum ada riwayat.</string>
 </resources>
