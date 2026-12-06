@@ -19,7 +19,7 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
     private class Akun(val id: String, val email: String, val peran: String)
 
     private lateinit var status: TextView
-    private val adapter = AdminAdapter { posisi, _ -> klik(posisi) }
+    private val adapter = AdminAdapter { posisi, aksi -> klik(posisi, aksi) }
     private var akun: List<Akun> = emptyList()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -71,7 +71,7 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
                         val id = o.getString("id")
                         hasil.add(Akun(id, o.optString("email", "(tanpa email)"), peta[id] ?: ""))
                     }
-                    akun = hasil
+                    akun = hasil.sortedWith(compareBy({ urutPeran(it.peran) }, { it.email }))
                     tampilkan()
                 }
             },
@@ -81,20 +81,29 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
         )
     }
 
+    private fun urutPeran(peran: String): Int {
+        return when (peran) {
+            "super_admin" -> 0
+            "admin" -> 1
+            else -> 2
+        }
+    }
+
     private fun tampilkan() {
         val baris = ArrayList<BarisAdmin>()
         for (a in akun) {
             val label = when (a.peran) {
                 "super_admin" -> "Super Admin"
                 "admin" -> "Admin"
-                else -> "Belum admin"
+                else -> "Anggota (belum admin)"
             }
             val aksi = when (a.peran) {
                 "super_admin" -> ""
                 "admin" -> "Cabut hak admin"
                 else -> "Jadikan admin"
             }
-            baris.add(BarisAdmin(a.email, label, aksi, ""))
+            val hapus = if (a.peran == "super_admin") "" else "Hapus akun"
+            baris.add(BarisAdmin(a.email, label, aksi, hapus))
         }
         adapter.ganti(baris)
         if (baris.isEmpty()) {
@@ -104,9 +113,19 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
         }
     }
 
-    private fun klik(posisi: Int) {
+    private fun klik(posisi: Int, aksi: Int) {
         if (posisi >= akun.size) return
         val a = akun[posisi]
+        if (aksi == 2) {
+            if (a.peran == "super_admin") return
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Hapus akun ini?")
+                .setMessage(a.email + "\n\nAkun akan dihapus permanen dan tidak bisa masuk lagi.")
+                .setNegativeButton(R.string.admin_batal, null)
+                .setPositiveButton(R.string.admin_hapus) { _, _ -> hapusAkun(a) }
+                .show()
+            return
+        }
         if (a.peran == "admin") {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.kelola_cabut_judul)
@@ -117,6 +136,22 @@ class KelolaAdminFragment : Fragment(R.layout.fragment_admin_daftar) {
         } else if (a.peran.isEmpty()) {
             jadikan(a)
         }
+    }
+
+    private fun hapusAkun(a: Akun) {
+        val badan = JSONObject().put("target", a.id).toString()
+        Sesi.panggil(
+            "POST", "rest/v1/rpc/hapus_akun", badan, emptyMap(),
+            {
+                aman {
+                    kabar("Akun " + a.email + " dihapus")
+                    muat()
+                }
+            },
+            { kode, isi ->
+                aman { kabar("Gagal menghapus akun: " + SupabaseClient.pesanError(kode, isi)) }
+            }
+        )
     }
 
     private fun jadikan(a: Akun) {

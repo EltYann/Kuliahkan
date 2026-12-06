@@ -24,11 +24,12 @@ Aplikasi Android info kuliah untuk satu kelas. Mahasiswa membuka aplikasi tanpa 
 - `supabase/schema.sql`: 11 tabel, trigger audit, dan kebijakan Row Level Security
 - `supabase/seed.sql`: data contoh
 - `supabase/02_profil_otomatis.sql`: mengisi tabel profil otomatis saat ada akun baru
+- `supabase/03_hapus_akun.sql`: fungsi untuk Super Admin menghapus akun dari aplikasi
 
 ## Setup Supabase
 
 1. Buat project di supabase.com (Free).
-2. Jalankan isi `schema.sql`, lalu `seed.sql`, lalu `02_profil_otomatis.sql` di SQL Editor (tempel isinya, bukan nama file).
+2. Jalankan isi `schema.sql`, `seed.sql`, `02_profil_otomatis.sql`, lalu `03_hapus_akun.sql` di SQL Editor (tempel isinya, bukan nama file).
 3. Buat akun Super Admin di Authentication > Users (centang Auto Confirm), lalu jalankan di SQL Editor:
    `insert into public.admin_roles (user_id, role) values ('UID_AKUN', 'super_admin');`
 4. Isi `SupabaseConfig.kt` dengan Project URL dan anon/publishable key.
