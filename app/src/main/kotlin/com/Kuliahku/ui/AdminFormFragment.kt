@@ -165,7 +165,7 @@ class AdminFormFragment : Fragment(R.layout.fragment_admin_form) {
 
         pembungkus.addView(
             isi,
-            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         )
         induk.addView(pembungkus)
         kotak[m.kunci] = pembungkus
