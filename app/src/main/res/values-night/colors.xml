@@ -1,4 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="m_primary">#FF5BC0BE</color>
+    <color name="m_on_primary">#FF0B132B</color>
+    <color name="m_primary_container">#FF3A506B</color>
+    <color name="m_on_primary_container">#FFFFFFFF</color>
+    <color name="m_secondary">#FFA8BBD0</color>
+    <color name="m_on_secondary">#FF0B132B</color>
+    <color name="m_secondary_container">#FF1F4A55</color>
+    <color name="m_on_secondary_container">#FFBFEDEB</color>
+    <color name="m_tertiary">#FF5BC0BE</color>
+    <color name="m_on_tertiary">#FF0B132B</color>
+    <color name="m_tertiary_container">#FF1F4A55</color>
+    <color name="m_on_tertiary_container">#FFBFEDEB</color>
+    <color name="m_background">#FF0B132B</color>
+    <color name="m_on_background">#FFE8EDF4</color>
+    <color name="m_surface">#FF1C2541</color>
+    <color name="m_on_surface">#FFE8EDF4</color>
+    <color name="m_surface_variant">#FF2A3659</color>
+    <color name="m_on_surface_variant">#FFA9B8CB</color>
+    <color name="m_outline">#FF6B7E96</color>
+    <color name="m_outline_variant">#FF33415F</color>
+    <color name="m_container_lowest">#FF0B132B</color>
+    <color name="m_container_low">#FF141D38</color>
+    <color name="m_container">#FF1C2541</color>
+    <color name="m_container_high">#FF243051</color>
+    <color name="m_container_highest">#FF2C3A5C</color>
     <color name="terlambat">#FFF2B8B5</color>
 </resources>

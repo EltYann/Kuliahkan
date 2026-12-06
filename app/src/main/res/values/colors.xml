@@ -1,7 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#FF6750A4</color>
-    <color name="on_primary">#FFFFFFFF</color>
+    <color name="m_primary">#FF1C2541</color>
+    <color name="m_on_primary">#FFFFFFFF</color>
+    <color name="m_primary_container">#FFE1E6EF</color>
+    <color name="m_on_primary_container">#FF0B132B</color>
+    <color name="m_secondary">#FF3A506B</color>
+    <color name="m_on_secondary">#FFFFFFFF</color>
+    <color name="m_secondary_container">#FFD3EEED</color>
+    <color name="m_on_secondary_container">#FF0B132B</color>
+    <color name="m_tertiary">#FF5BC0BE</color>
+    <color name="m_on_tertiary">#FF0B132B</color>
+    <color name="m_tertiary_container">#FFD3EEED</color>
+    <color name="m_on_tertiary_container">#FF0B132B</color>
+    <color name="m_background">#FFF5F7FA</color>
+    <color name="m_on_background">#FF0B132B</color>
+    <color name="m_surface">#FFFFFFFF</color>
+    <color name="m_on_surface">#FF0B132B</color>
+    <color name="m_surface_variant">#FFE9EDF3</color>
+    <color name="m_on_surface_variant">#FF3A506B</color>
+    <color name="m_outline">#FF8795A8</color>
+    <color name="m_outline_variant">#FFDCE2EA</color>
+    <color name="m_container_lowest">#FFFFFFFF</color>
+    <color name="m_container_low">#FFFFFFFF</color>
+    <color name="m_container">#FFFFFFFF</color>
+    <color name="m_container_high">#FFFFFFFF</color>
+    <color name="m_container_highest">#FFEDF0F5</color>
+    <color name="m_appbar">#FF0B132B</color>
+    <color name="m_hero">#FF0B132B</color>
+    <color name="m_hero_card">#FF1C2541</color>
+    <color name="m_on_hero">#FFFFFFFF</color>
+    <color name="m_on_hero_variant">#FFA9B8CB</color>
+    <color name="m_accent">#FF5BC0BE</color>
     <color name="terlambat">#FFB3261E</color>
-    <color name="ic_launcher_background">#3DDC84</color>
 </resources>

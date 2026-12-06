@@ -51,7 +51,12 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
 
     override fun onStart() {
         super.onStart()
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = getString(R.string.judul_login)
+        (requireActivity() as AppCompatActivity).supportActionBar?.hide()
+    }
+
+    override fun onStop() {
+        (requireActivity() as AppCompatActivity).supportActionBar?.show()
+        super.onStop()
     }
 
     private fun aturMode() {

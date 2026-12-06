@@ -29,9 +29,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
+                android:background="@drawable/bg_badge"
+                android:paddingStart="8dp"
+                android:paddingTop="2dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="2dp"
                 android:text="@string/label_hari_ini"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
-                android:textColor="?attr/colorPrimary"
+                android:textColor="?attr/colorOnSecondaryContainer"
                 android:visibility="gone"/>
         </LinearLayout>
 
@@ -39,8 +44,10 @@
             android:id="@+id/teks_waktu"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textAppearance="?attr/textAppearanceBodyMedium"/>
+            android:layout_marginTop="6dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorSecondary"
+            android:textStyle="bold"/>
 
         <TextView
             android:id="@+id/teks_dosen"

@@ -80,7 +80,7 @@
     <string name="sapaan_siang">Selamat siang</string>
     <string name="sapaan_sore">Selamat sore</string>
     <string name="sapaan_malam">Selamat malam</string>
-    <string name="format_sapaan">%1$s, Mahasiswa!</string>
+    <string name="format_sapaan">%1$s, %2$s</string>
     <string name="format_tanggal_lengkap">%1$s, %2$s</string>
     <string name="beranda_jadwal">Jadwal hari ini</string>
     <string name="beranda_tugas">Tugas terdekat</string>
@@ -127,6 +127,8 @@
     <string name="judul_admin">Panel Admin</string>
     <string name="desk_admin">Kelola data kelas (khusus admin).</string>
     <string name="judul_login">Masuk</string>
+    <string name="login_nama_app">Kuliahku</string>
+    <string name="login_tagline">Info kuliah kelasmu, dalam satu aplikasi</string>
     <string name="judul_panel_admin">Panel Admin</string>
     <string name="judul_kelola_admin">Kelola Admin</string>
     <string name="login_info">Masuk dengan NIM dan kata sandi dari admin kelasmu. Belum punya akun? Pilih Gabung dengan kode kelas.</string>

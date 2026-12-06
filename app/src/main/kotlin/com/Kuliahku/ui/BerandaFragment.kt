@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.Kuliahku.R
 import com.Kuliahku.data.Repo
+import com.Kuliahku.data.Sesi
 import com.Kuliahku.data.StatusStore
 import com.Kuliahku.data.StatusTugas
 import com.Kuliahku.data.Tanggal
@@ -38,8 +39,10 @@ class BerandaFragment : Fragment(R.layout.fragment_beranda) {
             in 15..17 -> R.string.sapaan_sore
             else -> R.string.sapaan_malam
         }
+        val depan = Sesi.nama.trim().split(" ").firstOrNull().orEmpty()
+        val panggilan = if (depan.isBlank()) "Mahasiswa" else depan.lowercase().replaceFirstChar { it.uppercase() }
         view.findViewById<TextView>(R.id.teks_sapaan).text =
-            getString(R.string.format_sapaan, getString(sapaan))
+            getString(R.string.format_sapaan, getString(sapaan), panggilan)
         view.findViewById<TextView>(R.id.teks_tanggal).text =
             getString(R.string.format_tanggal_lengkap, namaHari[hariIni - 1], Tanggal.format(sekarang))
 
