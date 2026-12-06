@@ -9,6 +9,7 @@ import com.Kuliahku.data.Sesi
 import com.Kuliahku.ui.BerandaFragment
 import com.Kuliahku.ui.JadwalFragment
 import com.Kuliahku.ui.LainnyaFragment
+import com.Kuliahku.ui.PelaporGalat
 import com.Kuliahku.ui.MateriFragment
 import com.Kuliahku.ui.TugasFragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -21,6 +22,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        PelaporGalat.pasang(this)
         Sesi.mulai(this)
         Repo.mulai(this)
 
@@ -36,6 +38,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         Repo.saatBerubah = { ulangiHalaman() }
+        PelaporGalat.tampilkanJikaAda(this)
         Repo.segarkan { }
     }
 
