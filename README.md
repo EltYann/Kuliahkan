@@ -67,6 +67,35 @@ Jangan pernah memasukkan service_role atau secret key ke aplikasi atau repo ini.
 3. Run Release. APK bisa dibagikan lewat App info > Share app.
 4. Semua versi berikutnya harus memakai keystore yang sama. Jika keystore hilang, pengguna harus uninstall lalu pasang ulang.
 
+## Merilis versi baru dan wajib update
+
+Aplikasi mengecek tabel `app_versi` (lewat fungsi `cek_versi`, dibuat oleh `supabase/05_versi.sql`) saat dibuka dan tiap 30 menit saat dipakai.
+
+- Jika `versi_minimal` lebih besar dari versionCode aplikasi, pemakai melihat layar "Perlu pembaruan" dan tidak bisa login.
+- Jika hanya `versi_terbaru` yang lebih besar, muncul dialog "Versi baru tersedia" satu kali per versi.
+- Jika server tidak terjangkau, pemakai tetap bisa masuk. Kecuali aplikasi sebelumnya sudah pernah menerima status wajib update, status itu tersimpan dan tetap berlaku.
+
+Langkah tiap rilis:
+
+1. Naikkan `versionCode` (angka bulat, harus lebih besar dari sebelumnya) dan `versionName` di `app/module.toml`.
+2. Run Release, ambil APK-nya.
+3. Di GitHub: Releases > Draft a new release, beri tag misalnya `v1.2`, lampirkan APK, lalu Publish. Tautan `https://github.com/EltYann/Kuliahkan/releases/latest` selalu mengarah ke rilis terbaru.
+4. Di Supabase SQL Editor, umumkan versinya:
+
+```sql
+update public.app_versi
+set versi_terbaru = 3, nama_versi = '1.2', catatan = 'Isi perubahan singkat.'
+where id = 1;
+```
+
+5. Untuk memaksa semua pemakai update, naikkan juga batas minimalnya:
+
+```sql
+update public.app_versi set versi_minimal = 3 where id = 1;
+```
+
+Tautan unduhan bisa diganti kapan saja lewat kolom `tautan`. Hanya tautan http atau https yang dibuka aplikasi.
+
 ## Catatan
 
 - Project Supabase Free dijeda otomatis jika tidak ada aktivitas selama 1 minggu. Buka aplikasi atau dashboard sesekali agar tetap aktif.

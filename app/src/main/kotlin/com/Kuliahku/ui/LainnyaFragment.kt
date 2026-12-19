@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.Kuliahku.R
 import com.Kuliahku.data.Sesi
+import com.Kuliahku.data.Versi
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
@@ -26,6 +27,9 @@ class LainnyaFragment : Fragment(R.layout.fragment_lainnya) {
         view.findViewById<View>(R.id.menu_admin).setOnClickListener { buka(AdminMenuFragment()) }
         view.findViewById<MaterialButton>(R.id.tombol_ubah_sandi).setOnClickListener { dialogUbahSandi() }
         view.findViewById<MaterialButton>(R.id.tombol_keluar_akun).setOnClickListener { dialogKeluar() }
+        val konteks = requireContext()
+        view.findViewById<TextView>(R.id.teks_versi).text =
+            getString(R.string.format_versi_app, Versi.namaSaatIni(konteks), Versi.kodeSaatIni(konteks))
     }
 
     override fun onStart() {

@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.Kuliahku.data.Repo
 import com.Kuliahku.data.Sesi
+import com.Kuliahku.data.Versi
 import com.Kuliahku.ui.BerandaFragment
 import com.Kuliahku.ui.JadwalFragment
 import com.Kuliahku.ui.LainnyaFragment
@@ -19,12 +20,16 @@ import com.Kuliahku.ui.LoginFragment
 import com.Kuliahku.ui.PelaporGalat
 import com.Kuliahku.ui.MateriFragment
 import com.Kuliahku.ui.TugasFragment
+import com.Kuliahku.ui.UpdateFragment
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var nav: BottomNavigationView
     private var layarLogin = false
+    private var layarUpdate = false
+    private var terakhirCekVersi = 0L
     private val pengatur = Handler(Looper.getMainLooper())
     private val pemuat = object : Runnable {
         override fun run() {
@@ -62,6 +67,11 @@ class MainActivity : AppCompatActivity() {
 
         Repo.saatBerubah = { ulangiHalaman() }
         PelaporGalat.tampilkanJikaAda(this)
+
+        val simpanan = Versi.tersimpan(this)
+        if (simpanan != null && Versi.wajib(this, simpanan)) {
+            tampilkanUpdate(simpanan)
+        }
         mintaIzinNotifikasi()
     }
 
@@ -69,6 +79,45 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         pengatur.removeCallbacks(pemuat)
         pengatur.post(pemuat)
+        periksaVersi()
+    }
+
+    private fun periksaVersi() {
+        if (layarUpdate) return
+        val sekarang = System.currentTimeMillis()
+        if (sekarang - terakhirCekVersi < 30L * 60L * 1000L) return
+        terakhirCekVersi = sekarang
+        Versi.cek(this) { info ->
+            if (info == null || isFinishing || isDestroyed) return@cek
+            if (Versi.wajib(this, info)) {
+                tampilkanUpdate(info)
+            } else if (info.terbaru > Versi.kodeSaatIni(this)) {
+                tawarkanUpdate(info)
+            }
+        }
+    }
+
+    private fun tampilkanUpdate(info: Versi.Info) {
+        if (isFinishing || isDestroyed) return
+        layarUpdate = true
+        layarLogin = false
+        nav.visibility = View.GONE
+        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.container, UpdateFragment.baru(info.nama, info.tautan, info.catatan))
+            .commitAllowingStateLoss()
+    }
+
+    private fun tawarkanUpdate(info: Versi.Info) {
+        val prefs = getSharedPreferences("kuliahku_lokal", MODE_PRIVATE)
+        if (prefs.getInt("versi_ditawarkan", 0) >= info.terbaru) return
+        prefs.edit().putInt("versi_ditawarkan", info.terbaru).apply()
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.dialog_versi_judul)
+            .setMessage(getString(R.string.format_dialog_versi, info.nama, info.catatan))
+            .setNegativeButton(R.string.dialog_nanti, null)
+            .setPositiveButton(R.string.dialog_unduh) { _, _ -> Versi.bukaTautan(this, info.tautan) }
+            .show()
     }
 
     override fun onPause() {
@@ -92,7 +141,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun tampilkanLogin() {
-        if (isFinishing || isDestroyed) return
+        if (isFinishing || isDestroyed || layarUpdate) return
         layarLogin = true
         nav.visibility = View.GONE
         supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
@@ -102,7 +151,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun sesudahMasuk() {
-        if (isFinishing || isDestroyed) return
+        if (isFinishing || isDestroyed || layarUpdate) return
         layarLogin = false
         nav.visibility = View.VISIBLE
         nav.selectedItemId = R.id.nav_beranda
@@ -112,7 +161,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun ulangiHalaman() {
         if (isFinishing || isDestroyed) return
-        if (layarLogin || !Sesi.masuk()) return
+        if (layarLogin || layarUpdate || !Sesi.masuk()) return
         if (supportFragmentManager.backStackEntryCount > 0) return
         tampilkan(buatHalaman(nav.selectedItemId))
     }
@@ -128,6 +177,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun tampilkan(fragment: Fragment) {
+        if (layarUpdate) return
         supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         supportFragmentManager.beginTransaction()
             .replace(R.id.container, fragment)

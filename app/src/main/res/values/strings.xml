@@ -189,4 +189,16 @@
     <string name="judul_riwayat">Riwayat Perubahan</string>
     <string name="riwayat_kosong">Belum ada riwayat.</string>
     <string name="segar_gagal">Tidak bisa terhubung ke server. Menampilkan data tersimpan.</string>
+    <string name="update_judul">Perlu pembaruan</string>
+    <string name="update_isi">Versi Kuliahku yang kamu pakai sudah tidak didukung. Unduh versi terbaru untuk melanjutkan.</string>
+    <string name="format_update_versi">Versi kamu %1$s, versi terbaru %2$s</string>
+    <string name="update_catatan_judul">Yang baru</string>
+    <string name="update_tombol">Unduh versi terbaru</string>
+    <string name="update_tautan_gagal">Tautan unduhan belum tersedia atau tidak bisa dibuka. Hubungi admin kelasmu.</string>
+    <string name="update_info_pasang">Setelah selesai mengunduh, buka berkas APK-nya untuk memperbarui. Akun dan datamu tidak hilang.</string>
+    <string name="dialog_versi_judul">Versi baru tersedia</string>
+    <string name="format_dialog_versi">Kuliahku %1$s sudah tersedia.\n\n%2$s</string>
+    <string name="dialog_unduh">Unduh</string>
+    <string name="dialog_nanti">Nanti</string>
+    <string name="format_versi_app">Kuliahku versi %1$s (%2$d)</string>
 </resources>
