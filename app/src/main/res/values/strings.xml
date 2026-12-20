@@ -193,7 +193,6 @@
     <string name="update_isi">Versi Kuliahku yang kamu pakai sudah tidak didukung. Unduh versi terbaru untuk melanjutkan.</string>
     <string name="format_update_versi">Versi kamu %1$s, versi terbaru %2$s</string>
     <string name="update_catatan_judul">Yang baru</string>
-    <string name="update_tombol">Unduh versi terbaru</string>
     <string name="update_tautan_gagal">Tautan unduhan belum tersedia atau tidak bisa dibuka. Hubungi admin kelasmu.</string>
     <string name="update_info_pasang">Setelah selesai mengunduh, buka berkas APK-nya untuk memperbarui. Akun dan datamu tidak hilang.</string>
     <string name="dialog_versi_judul">Versi baru tersedia</string>
@@ -201,4 +200,13 @@
     <string name="dialog_unduh">Unduh</string>
     <string name="dialog_nanti">Nanti</string>
     <string name="format_versi_app">Kuliahku versi %1$s (%2$d)</string>
+    <string name="update_tombol_pasang">Unduh dan pasang</string>
+    <string name="update_tombol_browser">Unduh lewat browser</string>
+    <string name="update_mengunduh">Mengunduh...</string>
+    <string name="format_update_progres">Mengunduh %1$d%%</string>
+    <string name="update_izin">Izinkan Kuliahku memasang aplikasi di layar yang akan terbuka, lalu kembali ke sini dan tekan tombol Unduh dan pasang lagi.</string>
+    <string name="format_update_gagal">Gagal mengunduh (%1$s). Coba lagi, atau pakai Unduh lewat browser.</string>
+    <string name="update_berkas_salah">Berkas yang terunduh bukan versi terbaru Kuliahku. Coba Unduh lewat browser.</string>
+    <string name="update_pasang_gagal">Tidak bisa membuka layar pemasangan. Coba Unduh lewat browser.</string>
+    <string name="update_isi_opsional">Ada versi baru Kuliahku. Perbarui sekarang supaya fitur dan perbaikan terbaru bisa kamu pakai.</string>
 </resources>

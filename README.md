@@ -79,7 +79,7 @@ Langkah tiap rilis:
 
 1. Naikkan `versionCode` (angka bulat, harus lebih besar dari sebelumnya) dan `versionName` di `app/module.toml`.
 2. Run Release, ambil APK-nya.
-3. Di GitHub: Releases > Draft a new release, beri tag misalnya `v1.2`, lampirkan APK, lalu Publish. Tautan `https://github.com/EltYann/Kuliahkan/releases/latest` selalu mengarah ke rilis terbaru.
+3. Di GitHub: Releases > Draft a new release, beri tag misalnya `v1.2`, lampirkan APK **dengan nama berkas persis `Kuliahku.apk`**, lalu Publish. Tautan `https://github.com/EltYann/Kuliahkan/releases/latest` selalu mengarah ke rilis terbaru, dan `https://github.com/EltYann/Kuliahkan/releases/latest/download/Kuliahku.apk` selalu mengunduh APK terbaru. Alamat kedua itu disimpan di kolom `tautan_apk` dan dipakai tombol Unduh dan pasang di aplikasi (supabase/06_tautan_apk.sql).
 4. Di Supabase SQL Editor, umumkan versinya:
 
 ```sql

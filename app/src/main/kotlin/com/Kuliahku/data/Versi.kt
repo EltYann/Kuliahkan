@@ -13,7 +13,8 @@ object Versi {
         val terbaru: Int,
         val nama: String,
         val tautan: String,
-        val catatan: String
+        val catatan: String,
+        val apk: String
     )
 
     private const val BERKAS = "kuliahku_versi"
@@ -48,7 +49,8 @@ object Versi {
             p.getInt("terbaru", 0),
             p.getString("nama", "") ?: "",
             p.getString("tautan", "") ?: "",
-            p.getString("catatan", "") ?: ""
+            p.getString("catatan", "") ?: "",
+            p.getString("apk", "") ?: ""
         )
     }
 
@@ -59,6 +61,7 @@ object Versi {
             .putString("nama", info.nama)
             .putString("tautan", info.tautan)
             .putString("catatan", info.catatan)
+            .putString("apk", info.apk)
             .apply()
     }
 
@@ -70,7 +73,8 @@ object Versi {
                 j.getInt("versi_terbaru"),
                 j.optString("nama_versi", ""),
                 j.optString("tautan", ""),
-                j.optString("catatan", "")
+                j.optString("catatan", ""),
+                j.optString("tautan_apk", "")
             )
         } catch (e: Exception) {
             null

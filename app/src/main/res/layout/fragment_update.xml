@@ -29,6 +29,7 @@
                 android:src="@drawable/ic_logo"/>
 
             <TextView
+                android:id="@+id/teks_update_judul"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -53,6 +54,7 @@
             android:padding="24dp">
 
             <TextView
+                android:id="@+id/teks_update_isi"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/update_isi"
@@ -92,7 +94,27 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="@string/update_tombol"/>
+                android:text="@string/update_tombol_pasang"/>
+
+            <ProgressBar
+                android:id="@+id/progres_update"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:indeterminate="true"
+                android:max="100"
+                android:indeterminateTint="@color/acc_teal"
+                android:progressTint="@color/acc_teal"
+                android:visibility="gone"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tombol_browser"
+                style="@style/Widget.App.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/update_tombol_browser"/>
 
             <TextView
                 android:id="@+id/teks_update_pesan"

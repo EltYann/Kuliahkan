@@ -10,6 +10,7 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import com.Kuliahku.data.Pemasang
 import com.Kuliahku.data.Repo
 import com.Kuliahku.data.Sesi
 import com.Kuliahku.data.Versi
@@ -43,6 +44,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         PelaporGalat.pasang(this)
+        Pemasang.bersihkan(this)
         Sesi.mulai(this)
         Repo.mulai(this)
 
@@ -106,7 +108,7 @@ class MainActivity : AppCompatActivity() {
         nav.visibility = View.GONE
         supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         supportFragmentManager.beginTransaction()
-            .replace(R.id.container, UpdateFragment.baru(info.nama, info.tautan, info.catatan))
+            .replace(R.id.container, UpdateFragment.baru(info.nama, info.tautan, info.apk, info.catatan, true))
             .commitAllowingStateLoss()
     }
 
@@ -118,7 +120,12 @@ class MainActivity : AppCompatActivity() {
             .setTitle(R.string.dialog_versi_judul)
             .setMessage(getString(R.string.format_dialog_versi, info.nama, info.catatan))
             .setNegativeButton(R.string.dialog_nanti, null)
-            .setPositiveButton(R.string.dialog_unduh) { _, _ -> Versi.bukaTautan(this, info.tautan) }
+            .setPositiveButton(R.string.dialog_unduh) { _, _ ->
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.container, UpdateFragment.baru(info.nama, info.tautan, info.apk, info.catatan, false))
+                    .addToBackStack(null)
+                    .commitAllowingStateLoss()
+            }
             .show()
     }
 
