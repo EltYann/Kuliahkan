@@ -31,6 +31,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var nav: BottomNavigationView
     private var layarLogin = false
     private var layarUpdate = false
+    private var tertunda = false
     private var terakhirCekVersi = 0L
     private val pengatur = Handler(Looper.getMainLooper())
     private val pemuat = object : Runnable {
@@ -83,7 +84,17 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         pengatur.removeCallbacks(pemuat)
         pengatur.post(pemuat)
+        if (tertunda) {
+            tertunda = false
+            ulangiHalaman()
+        }
         periksaVersi()
+    }
+
+    private fun kosongkanTumpukan() {
+        if (!supportFragmentManager.isStateSaved) {
+            supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        }
     }
 
     private fun periksaVersi() {
@@ -108,7 +119,7 @@ class MainActivity : AppCompatActivity() {
         layarUpdate = true
         layarLogin = false
         nav.visibility = View.GONE
-        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        kosongkanTumpukan()
         supportFragmentManager.beginTransaction()
             .replace(R.id.container, UpdateFragment.baru(info.nama, info.tautan, info.apk, info.catatan, true))
             .commitAllowingStateLoss()
@@ -155,7 +166,7 @@ class MainActivity : AppCompatActivity() {
         if (isFinishing || isDestroyed || layarUpdate) return
         layarLogin = true
         nav.visibility = View.GONE
-        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        kosongkanTumpukan()
         supportFragmentManager.beginTransaction()
             .replace(R.id.container, LoginFragment())
             .commitAllowingStateLoss()
@@ -190,7 +201,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun tampilkan(fragment: Fragment) {
         if (layarUpdate) return
-        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        if (supportFragmentManager.isStateSaved) {
+            tertunda = true
+            return
+        }
+        kosongkanTumpukan()
         supportFragmentManager.beginTransaction()
             .replace(R.id.container, fragment)
             .commitAllowingStateLoss()

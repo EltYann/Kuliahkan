@@ -10,11 +10,13 @@ fun Fragment.bukaHalaman(halaman: Fragment) {
     parentFragmentManager.beginTransaction()
         .replace(R.id.container, halaman)
         .addToBackStack(null)
-        .commit()
+        .commitAllowingStateLoss()
 }
 
 fun Fragment.tutupHalaman() {
-    parentFragmentManager.popBackStack()
+    if (!parentFragmentManager.isStateSaved) {
+        parentFragmentManager.popBackStack()
+    }
 }
 
 fun Fragment.kabar(teks: String) {
