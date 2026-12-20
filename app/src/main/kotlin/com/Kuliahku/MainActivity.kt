@@ -32,6 +32,7 @@ class MainActivity : AppCompatActivity() {
     private var layarLogin = false
     private var layarUpdate = false
     private var tertunda = false
+    private var dialogUpdate: androidx.appcompat.app.AlertDialog? = null
     private var terakhirCekVersi = 0L
     private val pengatur = Handler(Looper.getMainLooper())
     private val pemuat = object : Runnable {
@@ -126,15 +127,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun tawarkanUpdate(info: Versi.Info) {
-        val prefs = getSharedPreferences("kuliahku_lokal", MODE_PRIVATE)
-        val sekarang = System.currentTimeMillis()
-        val sama = prefs.getInt("versi_ditawarkan", 0) == info.terbaru
-        if (sama && sekarang - prefs.getLong("waktu_ditawarkan", 0L) < 12L * 60L * 60L * 1000L) return
-        prefs.edit()
-            .putInt("versi_ditawarkan", info.terbaru)
-            .putLong("waktu_ditawarkan", sekarang)
-            .apply()
-        MaterialAlertDialogBuilder(this)
+        if (dialogUpdate?.isShowing == true) return
+        dialogUpdate = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.dialog_versi_judul)
             .setMessage(getString(R.string.format_dialog_versi, info.nama, info.catatan))
             .setNegativeButton(R.string.dialog_nanti, null)
@@ -162,6 +156,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        dialogUpdate?.dismiss()
         Repo.saatBerubah = null
         Sesi.saatKeluar = null
         super.onDestroy()
