@@ -10,6 +10,7 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import com.Kuliahku.data.Latar
 import com.Kuliahku.data.Pemasang
 import com.Kuliahku.data.Repo
 import com.Kuliahku.data.Sesi
@@ -47,6 +48,7 @@ class MainActivity : AppCompatActivity() {
         Pemasang.bersihkan(this)
         Sesi.mulai(this)
         Repo.mulai(this)
+        if (Sesi.masuk()) Latar.jadwalkan(this)
 
         nav = findViewById(R.id.bottom_nav)
         nav.setOnItemSelectedListener { item ->
@@ -162,6 +164,7 @@ class MainActivity : AppCompatActivity() {
     fun sesudahMasuk() {
         if (isFinishing || isDestroyed || layarUpdate) return
         layarLogin = false
+        Latar.jadwalkan(this)
         nav.visibility = View.VISIBLE
         nav.selectedItemId = R.id.nav_beranda
         tampilkan(buatHalaman(R.id.nav_beranda))

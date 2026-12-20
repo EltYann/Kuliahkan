@@ -128,7 +128,9 @@ class BootReceiver : BroadcastReceiver() {
 
     override fun onReceive(konteks: Context, intent: Intent) {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
+            Sesi.mulai(konteks)
             Repo.mulai(konteks)
+            if (Sesi.masuk()) Latar.jadwalkan(konteks)
         }
     }
 }

@@ -96,6 +96,10 @@ update public.app_versi set versi_minimal = 3 where id = 1;
 
 Tautan unduhan bisa diganti kapan saja lewat kolom `tautan`. Hanya tautan http atau https yang dibuka aplikasi.
 
+## Sinkronisasi latar belakang
+
+Sekitar tiap 3 jam, alarm sistem membangunkan aplikasi untuk mengambil data terbaru dan memasang ulang alarm pengingat deadline dan ujian, walau aplikasi tidak dibuka. Rantai alarm dimulai ulang saat aplikasi dibuka, setelah login, dan setelah HP restart. Tidak ada dependensi tambahan.
+
 ## Catatan
 
 - Project Supabase Free dijeda otomatis jika tidak ada aktivitas selama 1 minggu. Buka aplikasi atau dashboard sesekali agar tetap aktif.
