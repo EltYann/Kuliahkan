@@ -127,8 +127,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun tawarkanUpdate(info: Versi.Info) {
         val prefs = getSharedPreferences("kuliahku_lokal", MODE_PRIVATE)
-        if (prefs.getInt("versi_ditawarkan", 0) >= info.terbaru) return
-        prefs.edit().putInt("versi_ditawarkan", info.terbaru).apply()
+        val sekarang = System.currentTimeMillis()
+        val sama = prefs.getInt("versi_ditawarkan", 0) == info.terbaru
+        if (sama && sekarang - prefs.getLong("waktu_ditawarkan", 0L) < 12L * 60L * 60L * 1000L) return
+        prefs.edit()
+            .putInt("versi_ditawarkan", info.terbaru)
+            .putLong("waktu_ditawarkan", sekarang)
+            .apply()
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.dialog_versi_judul)
             .setMessage(getString(R.string.format_dialog_versi, info.nama, info.catatan))

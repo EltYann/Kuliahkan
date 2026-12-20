@@ -37,6 +37,11 @@ object Versi {
         }
     }
 
+    fun tersedia(konteks: Context): Info? {
+        val info = tersimpan(konteks) ?: return null
+        return if (info.terbaru > kodeSaatIni(konteks)) info else null
+    }
+
     fun wajib(konteks: Context, info: Info): Boolean {
         return info.minimal > kodeSaatIni(konteks)
     }

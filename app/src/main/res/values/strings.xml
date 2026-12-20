@@ -209,4 +209,5 @@
     <string name="update_berkas_salah">Berkas yang terunduh bukan versi terbaru Kuliahku. Coba Unduh lewat browser.</string>
     <string name="update_pasang_gagal">Tidak bisa membuka layar pemasangan. Coba Unduh lewat browser.</string>
     <string name="update_isi_opsional">Ada versi baru Kuliahku. Perbarui sekarang supaya fitur dan perbaikan terbaru bisa kamu pakai.</string>
+    <string name="format_tombol_perbarui">Perbarui ke versi %1$s</string>
 </resources>

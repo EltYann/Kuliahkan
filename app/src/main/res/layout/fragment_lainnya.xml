@@ -398,6 +398,14 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/tombol_perbarui"
+            style="@style/Widget.App.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone"/>
+
         <TextView
             android:id="@+id/teks_versi"
             android:layout_width="match_parent"

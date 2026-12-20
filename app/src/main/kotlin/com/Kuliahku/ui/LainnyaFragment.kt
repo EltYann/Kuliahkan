@@ -39,6 +39,17 @@ class LainnyaFragment : Fragment(R.layout.fragment_lainnya) {
     }
 
     private fun isiAkun(view: View) {
+        val tombolPerbarui = view.findViewById<MaterialButton>(R.id.tombol_perbarui)
+        val baru = Versi.tersedia(requireContext())
+        if (baru == null) {
+            tombolPerbarui.visibility = View.GONE
+        } else {
+            tombolPerbarui.visibility = View.VISIBLE
+            tombolPerbarui.text = getString(R.string.format_tombol_perbarui, baru.nama)
+            tombolPerbarui.setOnClickListener {
+                buka(UpdateFragment.baru(baru.nama, baru.tautan, baru.apk, baru.catatan, false))
+            }
+        }
         view.findViewById<TextView>(R.id.teks_akun_nama).text = Sesi.namaTampil()
         val bagian = ArrayList<String>()
         if (Sesi.nim.isNotBlank()) bagian.add(Sesi.nim)
