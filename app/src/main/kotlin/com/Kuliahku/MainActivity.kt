@@ -83,14 +83,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun periksaVersi() {
-        if (layarUpdate) return
         val sekarang = System.currentTimeMillis()
-        if (sekarang - terakhirCekVersi < 30L * 60L * 1000L) return
+        if (!layarUpdate && sekarang - terakhirCekVersi < 30L * 60L * 1000L) return
         terakhirCekVersi = sekarang
         Versi.cek(this) { info ->
             if (info == null || isFinishing || isDestroyed) return@cek
             if (Versi.wajib(this, info)) {
-                tampilkanUpdate(info)
+                if (!layarUpdate) tampilkanUpdate(info)
+            } else if (layarUpdate) {
+                layarUpdate = false
+                recreate()
             } else if (info.terbaru > Versi.kodeSaatIni(this)) {
                 tawarkanUpdate(info)
             }
