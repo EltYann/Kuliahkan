@@ -145,7 +145,8 @@ object Repo {
                         o.getString("id"), o.getString("title"), o.getString("course"),
                         o.optString("description", ""), Tanggal.dariTanggal(o.getString("given_at")),
                         Tanggal.dariIso(o.getString("deadline")), o.optString("file_url", ""),
-                        o.optString("submit_url", "")
+                        o.optString("submit_url", ""),
+                        if (o.isNull("remind_at")) 0L else Tanggal.dariIso(o.optString("remind_at", ""))
                     )
                 )
             } catch (e: Exception) {

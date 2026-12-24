@@ -135,6 +135,7 @@ class AdminFormFragment : Fragment(R.layout.fragment_admin_form) {
 
         val pembungkus = TextInputLayout(requireContext())
         pembungkus.hint = m.label
+        if (m.bantuan.isNotBlank()) pembungkus.helperText = m.bantuan
         pembungkus.layoutParams = param
         val isi = TextInputEditText(pembungkus.context)
 
@@ -160,6 +161,13 @@ class AdminFormFragment : Fragment(R.layout.fragment_admin_form) {
                 isi.isFocusable = false
                 isi.isCursorVisible = false
                 isi.setOnClickListener { pilih(m, isi) }
+                if (!m.wajib && (m.tipe == Tipe.WAKTU || m.tipe == Tipe.TANGGAL || m.tipe == Tipe.JAM)) {
+                    isi.setOnLongClickListener {
+                        nilai[m.kunci] = ""
+                        isi.setText("")
+                        true
+                    }
+                }
             }
         }
 
@@ -193,7 +201,8 @@ class AdminFormFragment : Fragment(R.layout.fragment_admin_form) {
             { _, tahun, bulan, hari ->
                 val tanggal = String.format(Locale.US, "%04d-%02d-%02d", tahun, bulan + 1, hari)
                 if (lanjutJam) {
-                    val jamLama = if (sekarang.length >= 16) sekarang.substring(11, 16) else "23:59"
+                    val jamBawaan = if (kunci == "remind_at") "08:00" else "23:59"
+                    val jamLama = if (sekarang.length >= 16) sekarang.substring(11, 16) else jamBawaan
                     pilihJamWaktu(kunci, kolom, tanggal, jamLama)
                 } else {
                     nilai[kunci] = tanggal
@@ -285,6 +294,10 @@ class AdminFormFragment : Fragment(R.layout.fragment_admin_form) {
             if (m.wajib && teks.isBlank()) {
                 pembungkus?.error = "Wajib diisi"
                 lengkap = false
+                continue
+            }
+            if (!m.wajib && teks.isBlank() && m.tipe == Tipe.WAKTU) {
+                data.put(m.kunci, JSONObject.NULL)
                 continue
             }
             data.put(m.kunci, ubah(m, teks))

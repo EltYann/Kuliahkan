@@ -11,7 +11,7 @@ import android.os.Looper
 object Latar {
 
     private const val KODE = 4242
-    private const val JARAK_MS = 3L * 60L * 60L * 1000L
+    private const val JARAK_MS = 30L * 60L * 1000L
 
     private fun bikinIntent(konteks: Context): PendingIntent {
         return PendingIntent.getBroadcast(
@@ -54,6 +54,11 @@ class SinkronReceiver : BroadcastReceiver() {
         }
 
         Handler(Looper.getMainLooper()).postDelayed({ akhiri() }, 25000L)
-        Repo.segarkan { akhiri() }
+        Repo.segarkan {
+            if (!Repo.offline && Repo.terakhirBerhasil > 0L) {
+                Pengingat.periksaPengumuman(app, true)
+            }
+            akhiri()
+        }
     }
 }

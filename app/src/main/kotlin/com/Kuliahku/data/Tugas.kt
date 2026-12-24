@@ -8,7 +8,8 @@ data class Tugas(
     val diberikan: Long,
     val deadline: Long,
     val linkFile: String,
-    val linkKumpul: String
+    val linkKumpul: String,
+    val pengingat: Long = 0L
 )
 
 object StatusTugas {

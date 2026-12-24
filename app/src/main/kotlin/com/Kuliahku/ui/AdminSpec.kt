@@ -12,7 +12,8 @@ class Medan(
     val wajib: Boolean = true,
     val opsi: List<Pair<String, String>> = emptyList(),
     val bawaan: String = "",
-    val virtual: Boolean = false
+    val virtual: Boolean = false,
+    val bantuan: String = ""
 )
 
 class Entitas(
@@ -58,6 +59,10 @@ object AdminSpec {
                 Medan("description", "Deskripsi", Tipe.PANJANG, false),
                 Medan("given_at", "Tanggal diberikan", Tipe.TANGGAL, true, emptyList(), "hariini"),
                 Medan("deadline", "Deadline", Tipe.WAKTU, true, emptyList(), "besok"),
+                Medan(
+                    "remind_at", "Waktu pengingat (opsional)", Tipe.WAKTU, false, emptyList(), "", false,
+                    "Jam notifikasi ke semua anggota. Kosong = otomatis 3 jam sebelum deadline. Tekan lama untuk mengosongkan."
+                ),
                 Medan("file_url", "Link file pendukung", Tipe.TEKS, false),
                 Medan("submit_url", "Link pengumpulan", Tipe.TEKS, false)
             ),

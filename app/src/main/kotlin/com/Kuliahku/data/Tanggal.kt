@@ -26,6 +26,10 @@ object Tanggal {
 
     fun format(millis: Long): String = formatTanggal.format(Date(millis))
 
+    fun formatWaktu(millis: Long): String {
+        return SimpleDateFormat("d MMM, HH:mm", Locale.forLanguageTag("id-ID")).format(Date(millis))
+    }
+
     fun geser(jumlahHari: Int): Long {
         val kalender = Calendar.getInstance()
         kalender.add(Calendar.DAY_OF_YEAR, jumlahHari)

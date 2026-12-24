@@ -20,6 +20,8 @@ object Pengingat {
     private const val SALURAN = "pengingat_kuliahku"
     private const val BERKAS = "kuliahku_pengingat"
     private const val BATAS_ALARM = 120
+    private const val SALURAN_PENGUMUMAN = "pengumuman_kuliahku"
+    private const val BERKAS_KABAR = "kuliahku_kabar"
     private const val JARAK_MAKSIMAL_MS = 60L * 24L * 60L * 60L * 1000L
 
     private fun bikinIntent(konteks: Context, kode: Int, jenis: String, id: String, judul: String, isi: String): PendingIntent {
@@ -73,7 +75,12 @@ object Pengingat {
         for (t in Repo.tugas) {
             val isi = t.judul + " (" + t.matkul + ")"
             pasang("t1:" + t.id, jamDelapanSebelum(t.deadline), "tugas", t.id, "Deadline tugas besok", isi)
-            pasang("t2:" + t.id, t.deadline - 3L * 60L * 60L * 1000L, "tugas", t.id, "Deadline tugas 3 jam lagi", isi)
+            if (t.pengingat > 0L) {
+                val isiManual = isi + ", deadline " + Tanggal.formatWaktu(t.deadline)
+                pasang("t3:" + t.id, t.pengingat, "tugas", t.id, "Pengingat tugas", isiManual)
+            } else {
+                pasang("t2:" + t.id, t.deadline - 3L * 60L * 60L * 1000L, "tugas", t.id, "Deadline tugas 3 jam lagi", isi)
+            }
         }
         for (u in Repo.ujian) {
             val isi = u.jenis + " " + u.matkul + ", pukul " + u.mulai + ", " + u.ruangan
@@ -81,6 +88,56 @@ object Pengingat {
         }
 
         prefs.edit().putStringSet("kode", baru).apply()
+    }
+
+    fun periksaPengumuman(konteks: Context, tampil: Boolean) {
+        val app = konteks.applicationContext
+        val prefs = app.getSharedPreferences(BERKAS_KABAR, Context.MODE_PRIVATE)
+        val awal = !prefs.contains("diketahui")
+        val diketahui = HashSet<String>(prefs.getStringSet("diketahui", emptySet()) ?: emptySet<String>())
+        val sekarang = System.currentTimeMillis()
+        var berubah = false
+        for (p in Repo.pengumuman) {
+            if (!p.terbit) continue
+            if (diketahui.contains(p.id)) continue
+            diketahui.add(p.id)
+            berubah = true
+            val baru = sekarang - p.tanggal < 3L * 24L * 60L * 60L * 1000L
+            if (tampil && !awal && baru) {
+                val isi = if (p.isi.isBlank()) p.judul else p.isi
+                tampilkanPengumuman(app, "Pengumuman: " + p.judul, isi, p.id.hashCode())
+            }
+        }
+        if (berubah || awal) {
+            prefs.edit().putStringSet("diketahui", diketahui).apply()
+        }
+    }
+
+    private fun tampilkanPengumuman(konteks: Context, judul: String, isi: String, kode: Int) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            konteks.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+        val pengelola = konteks.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (Build.VERSION.SDK_INT >= 26) {
+            val saluran = NotificationChannel(SALURAN_PENGUMUMAN, "Pengumuman kelas", NotificationManager.IMPORTANCE_HIGH)
+            pengelola.createNotificationChannel(saluran)
+        }
+        val buka = PendingIntent.getActivity(
+            konteks, 0, Intent(konteks, MainActivity::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val notifikasi = NotificationCompat.Builder(konteks, SALURAN_PENGUMUMAN)
+            .setSmallIcon(R.drawable.ic_i_lonceng)
+            .setContentTitle(judul)
+            .setContentText(isi)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(isi))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setContentIntent(buka)
+            .setAutoCancel(true)
+            .build()
+        pengelola.notify(kode, notifikasi)
     }
 
     fun tampilkan(konteks: Context, judul: String, isi: String, kode: Int) {

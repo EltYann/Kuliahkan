@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.Kuliahku.data.Latar
 import com.Kuliahku.data.Pemasang
+import com.Kuliahku.data.Pengingat
 import com.Kuliahku.data.Repo
 import com.Kuliahku.data.Sesi
 import com.Kuliahku.data.Versi
@@ -37,7 +38,11 @@ class MainActivity : AppCompatActivity() {
     private val pengatur = Handler(Looper.getMainLooper())
     private val pemuat = object : Runnable {
         override fun run() {
-            Repo.segarkan { }
+            Repo.segarkan {
+                if (!Repo.offline && Repo.terakhirBerhasil > 0L) {
+                    Pengingat.periksaPengumuman(this@MainActivity, false)
+                }
+            }
             pengatur.postDelayed(this, 90000L)
         }
     }

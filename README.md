@@ -98,7 +98,7 @@ Tautan unduhan bisa diganti kapan saja lewat kolom `tautan`. Hanya tautan http a
 
 ## Sinkronisasi latar belakang
 
-Sekitar tiap 3 jam, alarm sistem membangunkan aplikasi untuk mengambil data terbaru dan memasang ulang alarm pengingat deadline dan ujian, walau aplikasi tidak dibuka. Rantai alarm dimulai ulang saat aplikasi dibuka, setelah login, dan setelah HP restart. Tidak ada dependensi tambahan.
+Sekitar tiap 30 menit, alarm sistem membangunkan aplikasi untuk mengambil data terbaru, memasang ulang alarm pengingat deadline dan ujian, dan menampilkan notifikasi jika ada pengumuman terbit yang baru, walau aplikasi tidak dibuka. Pengumuman baru lebih dari 3 hari tidak dinotifikasikan. Tugas bisa punya waktu pengingat manual (kolom `remind_at`, supabase/07_pengingat_tugas.sql) yang menggantikan pengingat 3 jam sebelum deadline. Ini polling, bukan push sungguhan, jadi ada jeda dan bisa tertunda oleh penghemat baterai. Rantai alarm dimulai ulang saat aplikasi dibuka, setelah login, dan setelah HP restart. Tidak ada dependensi tambahan.
 
 ## Catatan
 
